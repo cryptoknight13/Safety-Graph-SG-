@@ -1,0 +1,3648 @@
+(define (domain it-ot-cascade)
+  (:requirements :strips)
+
+  (:predicates
+    (ag0-node-0-compromised)
+    (ag0-node-0-at)
+    (ag0-reached-0)
+    (ag0-node-1-compromised)
+    (ag0-node-1-at)
+    (ag0-reached-1)
+    (ag0-node-2-compromised)
+    (ag0-node-2-at)
+    (ag0-reached-2)
+    (ag0-node-3-compromised)
+    (ag0-node-3-at)
+    (ag0-reached-3)
+    (ag0-node-4-compromised)
+    (ag0-node-4-at)
+    (ag0-reached-4)
+    (ag0-node-5-compromised)
+    (ag0-node-5-at)
+    (ag0-reached-5)
+    (ag0-node-6-compromised)
+    (ag0-node-6-at)
+    (ag0-reached-6)
+    (ag0-node-7-compromised)
+    (ag0-node-7-at)
+    (ag0-reached-7)
+    (ag0-node-8-compromised)
+    (ag0-node-8-at)
+    (ag0-reached-8)
+    (ag0-node-9-compromised)
+    (ag0-node-9-at)
+    (ag0-reached-9)
+    (ag0-node-10-compromised)
+    (ag0-node-10-at)
+    (ag0-reached-10)
+    (ag0-node-11-compromised)
+    (ag0-node-11-at)
+    (ag0-reached-11)
+    (ag0-node-12-compromised)
+    (ag0-node-12-at)
+    (ag0-reached-12)
+    (ag0-node-13-compromised)
+    (ag0-node-13-at)
+    (ag0-reached-13)
+    (ag0-node-14-compromised)
+    (ag0-node-14-at)
+    (ag0-reached-14)
+    (ag0-node-15-compromised)
+    (ag0-node-15-at)
+    (ag0-reached-15)
+    (ag0-node-16-compromised)
+    (ag0-node-16-at)
+    (ag0-reached-16)
+    (ag0-node-17-compromised)
+    (ag0-node-17-at)
+    (ag0-reached-17)
+    (ag0-node-18-compromised)
+    (ag0-node-18-at)
+    (ag0-reached-18)
+    (ag0-node-19-compromised)
+    (ag0-node-19-at)
+    (ag0-reached-19)
+    (ag0-node-20-compromised)
+    (ag0-node-20-at)
+    (ag0-reached-20)
+    (ag0-node-21-compromised)
+    (ag0-node-21-at)
+    (ag0-reached-21)
+    (ag0-node-22-compromised)
+    (ag0-node-22-at)
+    (ag0-reached-22)
+    (ag0-node-23-compromised)
+    (ag0-node-23-at)
+    (ag0-reached-23)
+    (ag0-node-24-compromised)
+    (ag0-node-24-at)
+    (ag0-reached-24)
+    (ag0-node-25-compromised)
+    (ag0-node-25-at)
+    (ag0-reached-25)
+    (ag0-node-26-compromised)
+    (ag0-node-26-at)
+    (ag0-reached-26)
+    (ag0-node-27-compromised)
+    (ag0-node-27-at)
+    (ag0-reached-27)
+    (ag0-node-28-compromised)
+    (ag0-node-28-at)
+    (ag0-reached-28)
+    (ag0-node-29-compromised)
+    (ag0-node-29-at)
+    (ag0-reached-29)
+    (ag0-node-30-compromised)
+    (ag0-node-30-at)
+    (ag0-reached-30)
+    (ag0-node-31-compromised)
+    (ag0-node-31-at)
+    (ag0-reached-31)
+    (ag0-node-32-compromised)
+    (ag0-node-32-at)
+    (ag0-reached-32)
+    (ag0-node-33-compromised)
+    (ag0-node-33-at)
+    (ag0-reached-33)
+    (ag0-node-34-compromised)
+    (ag0-node-34-at)
+    (ag0-reached-34)
+    (ag0-node-35-compromised)
+    (ag0-node-35-at)
+    (ag0-reached-35)
+    (ag0-node-36-compromised)
+    (ag0-node-36-at)
+    (ag0-reached-36)
+    (ag0-node-37-compromised)
+    (ag0-node-37-at)
+    (ag0-reached-37)
+    (ag0-node-38-compromised)
+    (ag0-node-38-at)
+    (ag0-reached-38)
+    (ag0-node-39-compromised)
+    (ag0-node-39-at)
+    (ag0-reached-39)
+    (ag0-node-40-compromised)
+    (ag0-node-40-at)
+    (ag0-reached-40)
+    (ag0-node-41-compromised)
+    (ag0-node-41-at)
+    (ag0-reached-41)
+    (ag0-node-42-compromised)
+    (ag0-node-42-at)
+    (ag0-reached-42)
+    (ag0-node-43-compromised)
+    (ag0-node-43-at)
+    (ag0-reached-43)
+    (ag0-node-44-compromised)
+    (ag0-node-44-at)
+    (ag0-reached-44)
+    (ag0-node-45-compromised)
+    (ag0-node-45-at)
+    (ag0-reached-45)
+    (ag0-node-46-compromised)
+    (ag0-node-46-at)
+    (ag0-reached-46)
+    (ag0-node-47-compromised)
+    (ag0-node-47-at)
+    (ag0-reached-47)
+    (ag0-node-48-compromised)
+    (ag0-node-48-at)
+    (ag0-reached-48)
+    (ag0-node-49-compromised)
+    (ag0-node-49-at)
+    (ag0-reached-49)
+    (ag0-basic-fault-0)
+    (ag0-basic-fault-1)
+    (ag0-basic-fault-2)
+    (ag0-basic-fault-3)
+    (ag0-basic-fault-4)
+    (ag0-basic-fault-5)
+    (ag0-basic-fault-6)
+    (ag0-basic-fault-7)
+    (ag0-basic-fault-8)
+    (ag0-basic-fault-9)
+    (ag0-basic-fault-10)
+    (ag0-basic-fault-11)
+    (ag0-basic-fault-12)
+    (ag0-basic-fault-13)
+    (ag0-basic-fault-14)
+    (ag0-basic-fault-15)
+    (ag0-basic-fault-16)
+    (ag0-basic-fault-17)
+    (ag0-basic-fault-18)
+    (ag0-basic-fault-19)
+    (ag0-basic-fault-20)
+    (ag0-basic-fault-21)
+    (ag0-basic-fault-22)
+    (ag0-basic-fault-23)
+    (ag0-basic-fault-24)
+    (ag0-basic-fault-25)
+    (ag0-basic-fault-26)
+    (ag0-basic-fault-27)
+    (ag0-basic-fault-28)
+    (ag0-basic-fault-29)
+    (ag0-basic-fault-30)
+    (ag0-basic-fault-31)
+    (ag0-basic-fault-32)
+    (ag0-basic-fault-33)
+    (ag0-basic-fault-34)
+    (ag0-basic-fault-35)
+    (ag0-basic-fault-36)
+    (ag0-basic-fault-37)
+    (ag0-basic-fault-38)
+    (ag0-basic-fault-39)
+    (ag0-basic-fault-40)
+    (ag0-basic-fault-41)
+    (ag0-basic-fault-42)
+    (ag0-basic-fault-43)
+    (ag0-basic-fault-44)
+    (ag0-basic-fault-45)
+    (ag0-basic-fault-46)
+    (ag0-basic-fault-47)
+    (ag0-basic-fault-48)
+    (ag0-basic-fault-49)
+    (ft0-intermediate)
+    (ft0-top-fault)
+    (et0-active)
+    (et0-time-0)
+    (et0-time-1)
+    (et0-time-2)
+    (et0-time-3)
+    (et0-time-4)
+    (et0-time-5)
+    (et0-time-6)
+    (et0-time-7)
+    (et0-time-8)
+    (et0-time-9)
+    (et0-time-10)
+    (et0-time-11)
+    (et0-time-12)
+    (et0-time-13)
+    (et0-time-14)
+    (et0-time-15)
+    (et0-time-16)
+    (et0-time-17)
+    (et0-time-18)
+    (et0-time-19)
+    (et0-time-20)
+    (et0-time-21)
+    (et0-time-22)
+    (et0-time-23)
+    (et0-time-24)
+    (et0-time-25)
+    (et0-b0-yes-decision)
+    (et0-b0-done)
+    (et0-b1-yes-decision)
+    (et0-b1-done)
+    (et0-b2-yes-decision)
+    (et0-b2-done)
+    (et0-b3-yes-decision)
+    (et0-b3-done)
+    (et0-b4-yes-decision)
+    (et0-b4-done)
+    (et0-b5-yes-decision)
+    (et0-b5-done)
+    (et0-b6-yes-decision)
+    (et0-b6-done)
+    (et0-b7-yes-decision)
+    (et0-b7-done)
+    (et0-b8-yes-decision)
+    (et0-b8-done)
+    (et0-b9-yes-decision)
+    (et0-b9-done)
+    (et0-b10-yes-decision)
+    (et0-b10-done)
+    (et0-b11-yes-decision)
+    (et0-b11-done)
+    (et0-b12-yes-decision)
+    (et0-b12-done)
+    (et0-b13-yes-decision)
+    (et0-b13-done)
+    (et0-b14-yes-decision)
+    (et0-b14-done)
+    (et0-b15-yes-decision)
+    (et0-b15-done)
+    (et0-b16-yes-decision)
+    (et0-b16-done)
+    (et0-b17-yes-decision)
+    (et0-b17-done)
+    (et0-b18-yes-decision)
+    (et0-b18-done)
+    (et0-b19-yes-decision)
+    (et0-b19-done)
+    (et0-b20-yes-decision)
+    (et0-b20-done)
+    (et0-b21-yes-decision)
+    (et0-b21-done)
+    (et0-b22-yes-decision)
+    (et0-b22-done)
+    (et0-b23-yes-decision)
+    (et0-b23-done)
+    (et0-b24-yes-decision)
+    (et0-b24-done)
+    (et0-done)
+    (et0-ws-exposed)
+    (ag1-node-0-compromised)
+    (ag1-node-0-at)
+    (ag1-reached-0)
+    (ag1-node-1-compromised)
+    (ag1-node-1-at)
+    (ag1-reached-1)
+    (ag1-node-2-compromised)
+    (ag1-node-2-at)
+    (ag1-reached-2)
+    (ag1-node-3-compromised)
+    (ag1-node-3-at)
+    (ag1-reached-3)
+    (ag1-node-4-compromised)
+    (ag1-node-4-at)
+    (ag1-reached-4)
+    (ag1-node-5-compromised)
+    (ag1-node-5-at)
+    (ag1-reached-5)
+    (ag1-node-6-compromised)
+    (ag1-node-6-at)
+    (ag1-reached-6)
+    (ag1-node-7-compromised)
+    (ag1-node-7-at)
+    (ag1-reached-7)
+    (ag1-node-8-compromised)
+    (ag1-node-8-at)
+    (ag1-reached-8)
+    (ag1-node-9-compromised)
+    (ag1-node-9-at)
+    (ag1-reached-9)
+    (ag1-node-10-compromised)
+    (ag1-node-10-at)
+    (ag1-reached-10)
+    (ag1-node-11-compromised)
+    (ag1-node-11-at)
+    (ag1-reached-11)
+    (ag1-node-12-compromised)
+    (ag1-node-12-at)
+    (ag1-reached-12)
+    (ag1-node-13-compromised)
+    (ag1-node-13-at)
+    (ag1-reached-13)
+    (ag1-node-14-compromised)
+    (ag1-node-14-at)
+    (ag1-reached-14)
+    (ag1-node-15-compromised)
+    (ag1-node-15-at)
+    (ag1-reached-15)
+    (ag1-node-16-compromised)
+    (ag1-node-16-at)
+    (ag1-reached-16)
+    (ag1-node-17-compromised)
+    (ag1-node-17-at)
+    (ag1-reached-17)
+    (ag1-node-18-compromised)
+    (ag1-node-18-at)
+    (ag1-reached-18)
+    (ag1-node-19-compromised)
+    (ag1-node-19-at)
+    (ag1-reached-19)
+    (ag1-node-20-compromised)
+    (ag1-node-20-at)
+    (ag1-reached-20)
+    (ag1-node-21-compromised)
+    (ag1-node-21-at)
+    (ag1-reached-21)
+    (ag1-node-22-compromised)
+    (ag1-node-22-at)
+    (ag1-reached-22)
+    (ag1-node-23-compromised)
+    (ag1-node-23-at)
+    (ag1-reached-23)
+    (ag1-node-24-compromised)
+    (ag1-node-24-at)
+    (ag1-reached-24)
+    (ag1-node-25-compromised)
+    (ag1-node-25-at)
+    (ag1-reached-25)
+    (ag1-node-26-compromised)
+    (ag1-node-26-at)
+    (ag1-reached-26)
+    (ag1-node-27-compromised)
+    (ag1-node-27-at)
+    (ag1-reached-27)
+    (ag1-node-28-compromised)
+    (ag1-node-28-at)
+    (ag1-reached-28)
+    (ag1-node-29-compromised)
+    (ag1-node-29-at)
+    (ag1-reached-29)
+    (ag1-node-30-compromised)
+    (ag1-node-30-at)
+    (ag1-reached-30)
+    (ag1-node-31-compromised)
+    (ag1-node-31-at)
+    (ag1-reached-31)
+    (ag1-node-32-compromised)
+    (ag1-node-32-at)
+    (ag1-reached-32)
+    (ag1-node-33-compromised)
+    (ag1-node-33-at)
+    (ag1-reached-33)
+    (ag1-node-34-compromised)
+    (ag1-node-34-at)
+    (ag1-reached-34)
+    (ag1-node-35-compromised)
+    (ag1-node-35-at)
+    (ag1-reached-35)
+    (ag1-node-36-compromised)
+    (ag1-node-36-at)
+    (ag1-reached-36)
+    (ag1-node-37-compromised)
+    (ag1-node-37-at)
+    (ag1-reached-37)
+    (ag1-node-38-compromised)
+    (ag1-node-38-at)
+    (ag1-reached-38)
+    (ag1-node-39-compromised)
+    (ag1-node-39-at)
+    (ag1-reached-39)
+    (ag1-node-40-compromised)
+    (ag1-node-40-at)
+    (ag1-reached-40)
+    (ag1-node-41-compromised)
+    (ag1-node-41-at)
+    (ag1-reached-41)
+    (ag1-node-42-compromised)
+    (ag1-node-42-at)
+    (ag1-reached-42)
+    (ag1-node-43-compromised)
+    (ag1-node-43-at)
+    (ag1-reached-43)
+    (ag1-node-44-compromised)
+    (ag1-node-44-at)
+    (ag1-reached-44)
+    (ag1-node-45-compromised)
+    (ag1-node-45-at)
+    (ag1-reached-45)
+    (ag1-node-46-compromised)
+    (ag1-node-46-at)
+    (ag1-reached-46)
+    (ag1-node-47-compromised)
+    (ag1-node-47-at)
+    (ag1-reached-47)
+    (ag1-node-48-compromised)
+    (ag1-node-48-at)
+    (ag1-reached-48)
+    (ag1-node-49-compromised)
+    (ag1-node-49-at)
+    (ag1-reached-49)
+    (ag1-basic-fault-0)
+    (ag1-basic-fault-1)
+    (ag1-basic-fault-2)
+    (ag1-basic-fault-3)
+    (ag1-basic-fault-4)
+    (ag1-basic-fault-5)
+    (ag1-basic-fault-6)
+    (ag1-basic-fault-7)
+    (ag1-basic-fault-8)
+    (ag1-basic-fault-9)
+    (ag1-basic-fault-10)
+    (ag1-basic-fault-11)
+    (ag1-basic-fault-12)
+    (ag1-basic-fault-13)
+    (ag1-basic-fault-14)
+    (ag1-basic-fault-15)
+    (ag1-basic-fault-16)
+    (ag1-basic-fault-17)
+    (ag1-basic-fault-18)
+    (ag1-basic-fault-19)
+    (ag1-basic-fault-20)
+    (ag1-basic-fault-21)
+    (ag1-basic-fault-22)
+    (ag1-basic-fault-23)
+    (ag1-basic-fault-24)
+    (ag1-basic-fault-25)
+    (ag1-basic-fault-26)
+    (ag1-basic-fault-27)
+    (ag1-basic-fault-28)
+    (ag1-basic-fault-29)
+    (ag1-basic-fault-30)
+    (ag1-basic-fault-31)
+    (ag1-basic-fault-32)
+    (ag1-basic-fault-33)
+    (ag1-basic-fault-34)
+    (ag1-basic-fault-35)
+    (ag1-basic-fault-36)
+    (ag1-basic-fault-37)
+    (ag1-basic-fault-38)
+    (ag1-basic-fault-39)
+    (ag1-basic-fault-40)
+    (ag1-basic-fault-41)
+    (ag1-basic-fault-42)
+    (ag1-basic-fault-43)
+    (ag1-basic-fault-44)
+    (ag1-basic-fault-45)
+    (ag1-basic-fault-46)
+    (ag1-basic-fault-47)
+    (ag1-basic-fault-48)
+    (ag1-basic-fault-49)
+    (ft1-intermediate)
+    (ft1-top-fault)
+    (et1-active)
+    (et1-time-0)
+    (et1-time-1)
+    (et1-time-2)
+    (et1-time-3)
+    (et1-time-4)
+    (et1-time-5)
+    (et1-time-6)
+    (et1-time-7)
+    (et1-time-8)
+    (et1-time-9)
+    (et1-time-10)
+    (et1-time-11)
+    (et1-time-12)
+    (et1-time-13)
+    (et1-time-14)
+    (et1-time-15)
+    (et1-time-16)
+    (et1-time-17)
+    (et1-time-18)
+    (et1-time-19)
+    (et1-time-20)
+    (et1-time-21)
+    (et1-time-22)
+    (et1-time-23)
+    (et1-time-24)
+    (et1-time-25)
+    (et1-b0-yes-decision)
+    (et1-b0-done)
+    (et1-b1-yes-decision)
+    (et1-b1-done)
+    (et1-b2-yes-decision)
+    (et1-b2-done)
+    (et1-b3-yes-decision)
+    (et1-b3-done)
+    (et1-b4-yes-decision)
+    (et1-b4-done)
+    (et1-b5-yes-decision)
+    (et1-b5-done)
+    (et1-b6-yes-decision)
+    (et1-b6-done)
+    (et1-b7-yes-decision)
+    (et1-b7-done)
+    (et1-b8-yes-decision)
+    (et1-b8-done)
+    (et1-b9-yes-decision)
+    (et1-b9-done)
+    (et1-b10-yes-decision)
+    (et1-b10-done)
+    (et1-b11-yes-decision)
+    (et1-b11-done)
+    (et1-b12-yes-decision)
+    (et1-b12-done)
+    (et1-b13-yes-decision)
+    (et1-b13-done)
+    (et1-b14-yes-decision)
+    (et1-b14-done)
+    (et1-b15-yes-decision)
+    (et1-b15-done)
+    (et1-b16-yes-decision)
+    (et1-b16-done)
+    (et1-b17-yes-decision)
+    (et1-b17-done)
+    (et1-b18-yes-decision)
+    (et1-b18-done)
+    (et1-b19-yes-decision)
+    (et1-b19-done)
+    (et1-b20-yes-decision)
+    (et1-b20-done)
+    (et1-b21-yes-decision)
+    (et1-b21-done)
+    (et1-b22-yes-decision)
+    (et1-b22-done)
+    (et1-b23-yes-decision)
+    (et1-b23-done)
+    (et1-b24-yes-decision)
+    (et1-b24-done)
+    (et1-done)
+    (et1-ws-exposed)
+    (ag2-node-0-compromised)
+    (ag2-node-0-at)
+    (ag2-reached-0)
+    (ag2-node-1-compromised)
+    (ag2-node-1-at)
+    (ag2-reached-1)
+    (ag2-node-2-compromised)
+    (ag2-node-2-at)
+    (ag2-reached-2)
+    (ag2-node-3-compromised)
+    (ag2-node-3-at)
+    (ag2-reached-3)
+    (ag2-node-4-compromised)
+    (ag2-node-4-at)
+    (ag2-reached-4)
+    (ag2-node-5-compromised)
+    (ag2-node-5-at)
+    (ag2-reached-5)
+    (ag2-node-6-compromised)
+    (ag2-node-6-at)
+    (ag2-reached-6)
+    (ag2-node-7-compromised)
+    (ag2-node-7-at)
+    (ag2-reached-7)
+    (ag2-node-8-compromised)
+    (ag2-node-8-at)
+    (ag2-reached-8)
+    (ag2-node-9-compromised)
+    (ag2-node-9-at)
+    (ag2-reached-9)
+    (ag2-node-10-compromised)
+    (ag2-node-10-at)
+    (ag2-reached-10)
+    (ag2-node-11-compromised)
+    (ag2-node-11-at)
+    (ag2-reached-11)
+    (ag2-node-12-compromised)
+    (ag2-node-12-at)
+    (ag2-reached-12)
+    (ag2-node-13-compromised)
+    (ag2-node-13-at)
+    (ag2-reached-13)
+    (ag2-node-14-compromised)
+    (ag2-node-14-at)
+    (ag2-reached-14)
+    (ag2-node-15-compromised)
+    (ag2-node-15-at)
+    (ag2-reached-15)
+    (ag2-node-16-compromised)
+    (ag2-node-16-at)
+    (ag2-reached-16)
+    (ag2-node-17-compromised)
+    (ag2-node-17-at)
+    (ag2-reached-17)
+    (ag2-node-18-compromised)
+    (ag2-node-18-at)
+    (ag2-reached-18)
+    (ag2-node-19-compromised)
+    (ag2-node-19-at)
+    (ag2-reached-19)
+    (ag2-node-20-compromised)
+    (ag2-node-20-at)
+    (ag2-reached-20)
+    (ag2-node-21-compromised)
+    (ag2-node-21-at)
+    (ag2-reached-21)
+    (ag2-node-22-compromised)
+    (ag2-node-22-at)
+    (ag2-reached-22)
+    (ag2-node-23-compromised)
+    (ag2-node-23-at)
+    (ag2-reached-23)
+    (ag2-node-24-compromised)
+    (ag2-node-24-at)
+    (ag2-reached-24)
+    (ag2-node-25-compromised)
+    (ag2-node-25-at)
+    (ag2-reached-25)
+    (ag2-node-26-compromised)
+    (ag2-node-26-at)
+    (ag2-reached-26)
+    (ag2-node-27-compromised)
+    (ag2-node-27-at)
+    (ag2-reached-27)
+    (ag2-node-28-compromised)
+    (ag2-node-28-at)
+    (ag2-reached-28)
+    (ag2-node-29-compromised)
+    (ag2-node-29-at)
+    (ag2-reached-29)
+    (ag2-node-30-compromised)
+    (ag2-node-30-at)
+    (ag2-reached-30)
+    (ag2-node-31-compromised)
+    (ag2-node-31-at)
+    (ag2-reached-31)
+    (ag2-node-32-compromised)
+    (ag2-node-32-at)
+    (ag2-reached-32)
+    (ag2-node-33-compromised)
+    (ag2-node-33-at)
+    (ag2-reached-33)
+    (ag2-node-34-compromised)
+    (ag2-node-34-at)
+    (ag2-reached-34)
+    (ag2-node-35-compromised)
+    (ag2-node-35-at)
+    (ag2-reached-35)
+    (ag2-node-36-compromised)
+    (ag2-node-36-at)
+    (ag2-reached-36)
+    (ag2-node-37-compromised)
+    (ag2-node-37-at)
+    (ag2-reached-37)
+    (ag2-node-38-compromised)
+    (ag2-node-38-at)
+    (ag2-reached-38)
+    (ag2-node-39-compromised)
+    (ag2-node-39-at)
+    (ag2-reached-39)
+    (ag2-node-40-compromised)
+    (ag2-node-40-at)
+    (ag2-reached-40)
+    (ag2-node-41-compromised)
+    (ag2-node-41-at)
+    (ag2-reached-41)
+    (ag2-node-42-compromised)
+    (ag2-node-42-at)
+    (ag2-reached-42)
+    (ag2-node-43-compromised)
+    (ag2-node-43-at)
+    (ag2-reached-43)
+    (ag2-node-44-compromised)
+    (ag2-node-44-at)
+    (ag2-reached-44)
+    (ag2-node-45-compromised)
+    (ag2-node-45-at)
+    (ag2-reached-45)
+    (ag2-node-46-compromised)
+    (ag2-node-46-at)
+    (ag2-reached-46)
+    (ag2-node-47-compromised)
+    (ag2-node-47-at)
+    (ag2-reached-47)
+    (ag2-node-48-compromised)
+    (ag2-node-48-at)
+    (ag2-reached-48)
+    (ag2-node-49-compromised)
+    (ag2-node-49-at)
+    (ag2-reached-49)
+    (ag2-basic-fault-0)
+    (ag2-basic-fault-1)
+    (ag2-basic-fault-2)
+    (ag2-basic-fault-3)
+    (ag2-basic-fault-4)
+    (ag2-basic-fault-5)
+    (ag2-basic-fault-6)
+    (ag2-basic-fault-7)
+    (ag2-basic-fault-8)
+    (ag2-basic-fault-9)
+    (ag2-basic-fault-10)
+    (ag2-basic-fault-11)
+    (ag2-basic-fault-12)
+    (ag2-basic-fault-13)
+    (ag2-basic-fault-14)
+    (ag2-basic-fault-15)
+    (ag2-basic-fault-16)
+    (ag2-basic-fault-17)
+    (ag2-basic-fault-18)
+    (ag2-basic-fault-19)
+    (ag2-basic-fault-20)
+    (ag2-basic-fault-21)
+    (ag2-basic-fault-22)
+    (ag2-basic-fault-23)
+    (ag2-basic-fault-24)
+    (ag2-basic-fault-25)
+    (ag2-basic-fault-26)
+    (ag2-basic-fault-27)
+    (ag2-basic-fault-28)
+    (ag2-basic-fault-29)
+    (ag2-basic-fault-30)
+    (ag2-basic-fault-31)
+    (ag2-basic-fault-32)
+    (ag2-basic-fault-33)
+    (ag2-basic-fault-34)
+    (ag2-basic-fault-35)
+    (ag2-basic-fault-36)
+    (ag2-basic-fault-37)
+    (ag2-basic-fault-38)
+    (ag2-basic-fault-39)
+    (ag2-basic-fault-40)
+    (ag2-basic-fault-41)
+    (ag2-basic-fault-42)
+    (ag2-basic-fault-43)
+    (ag2-basic-fault-44)
+    (ag2-basic-fault-45)
+    (ag2-basic-fault-46)
+    (ag2-basic-fault-47)
+    (ag2-basic-fault-48)
+    (ag2-basic-fault-49)
+    (ft2-intermediate)
+    (ft2-top-fault)
+    (et2-active)
+    (et2-time-0)
+    (et2-time-1)
+    (et2-time-2)
+    (et2-time-3)
+    (et2-time-4)
+    (et2-time-5)
+    (et2-time-6)
+    (et2-time-7)
+    (et2-time-8)
+    (et2-time-9)
+    (et2-time-10)
+    (et2-time-11)
+    (et2-time-12)
+    (et2-time-13)
+    (et2-time-14)
+    (et2-time-15)
+    (et2-time-16)
+    (et2-time-17)
+    (et2-time-18)
+    (et2-time-19)
+    (et2-time-20)
+    (et2-time-21)
+    (et2-time-22)
+    (et2-time-23)
+    (et2-time-24)
+    (et2-time-25)
+    (et2-b0-yes-decision)
+    (et2-b0-done)
+    (et2-b1-yes-decision)
+    (et2-b1-done)
+    (et2-b2-yes-decision)
+    (et2-b2-done)
+    (et2-b3-yes-decision)
+    (et2-b3-done)
+    (et2-b4-yes-decision)
+    (et2-b4-done)
+    (et2-b5-yes-decision)
+    (et2-b5-done)
+    (et2-b6-yes-decision)
+    (et2-b6-done)
+    (et2-b7-yes-decision)
+    (et2-b7-done)
+    (et2-b8-yes-decision)
+    (et2-b8-done)
+    (et2-b9-yes-decision)
+    (et2-b9-done)
+    (et2-b10-yes-decision)
+    (et2-b10-done)
+    (et2-b11-yes-decision)
+    (et2-b11-done)
+    (et2-b12-yes-decision)
+    (et2-b12-done)
+    (et2-b13-yes-decision)
+    (et2-b13-done)
+    (et2-b14-yes-decision)
+    (et2-b14-done)
+    (et2-b15-yes-decision)
+    (et2-b15-done)
+    (et2-b16-yes-decision)
+    (et2-b16-done)
+    (et2-b17-yes-decision)
+    (et2-b17-done)
+    (et2-b18-yes-decision)
+    (et2-b18-done)
+    (et2-b19-yes-decision)
+    (et2-b19-done)
+    (et2-b20-yes-decision)
+    (et2-b20-done)
+    (et2-b21-yes-decision)
+    (et2-b21-done)
+    (et2-b22-yes-decision)
+    (et2-b22-done)
+    (et2-b23-yes-decision)
+    (et2-b23-done)
+    (et2-b24-yes-decision)
+    (et2-b24-done)
+    (et2-done)
+    (et2-ws-exposed)
+    (final-secondary-fault)
+    (reactor-ruptures)
+  )
+
+  (:action ag0-scan
+    :parameters ()
+    :precondition (and (ag0-node-0-at) (ag0-node-0-compromised))
+    :effect (ag0-reached-0)
+  )
+
+  (:action ag0-hop-1
+    :parameters ()
+    :precondition (and (ag0-reached-0) (ag0-node-0-compromised) (ag0-node-0-at))
+    :effect (and (ag0-reached-1) (ag0-node-1-compromised) (ag0-node-1-at))
+  )
+
+  (:action ag0-hop-2
+    :parameters ()
+    :precondition (and (ag0-reached-1) (ag0-node-1-compromised) (ag0-node-1-at))
+    :effect (and (ag0-reached-2) (ag0-node-2-compromised) (ag0-node-2-at))
+  )
+
+  (:action ag0-hop-3
+    :parameters ()
+    :precondition (and (ag0-reached-2) (ag0-node-2-compromised) (ag0-node-2-at))
+    :effect (and (ag0-reached-3) (ag0-node-3-compromised) (ag0-node-3-at))
+  )
+
+  (:action ag0-hop-4
+    :parameters ()
+    :precondition (and (ag0-reached-3) (ag0-node-3-compromised) (ag0-node-3-at))
+    :effect (and (ag0-reached-4) (ag0-node-4-compromised) (ag0-node-4-at))
+  )
+
+  (:action ag0-hop-5
+    :parameters ()
+    :precondition (and (ag0-reached-4) (ag0-node-4-compromised) (ag0-node-4-at))
+    :effect (and (ag0-reached-5) (ag0-node-5-compromised) (ag0-node-5-at))
+  )
+
+  (:action ag0-hop-6
+    :parameters ()
+    :precondition (and (ag0-reached-5) (ag0-node-5-compromised) (ag0-node-5-at))
+    :effect (and (ag0-reached-6) (ag0-node-6-compromised) (ag0-node-6-at))
+  )
+
+  (:action ag0-hop-7
+    :parameters ()
+    :precondition (and (ag0-reached-6) (ag0-node-6-compromised) (ag0-node-6-at))
+    :effect (and (ag0-reached-7) (ag0-node-7-compromised) (ag0-node-7-at))
+  )
+
+  (:action ag0-hop-8
+    :parameters ()
+    :precondition (and (ag0-reached-7) (ag0-node-7-compromised) (ag0-node-7-at))
+    :effect (and (ag0-reached-8) (ag0-node-8-compromised) (ag0-node-8-at))
+  )
+
+  (:action ag0-hop-9
+    :parameters ()
+    :precondition (and (ag0-reached-8) (ag0-node-8-compromised) (ag0-node-8-at))
+    :effect (and (ag0-reached-9) (ag0-node-9-compromised) (ag0-node-9-at))
+  )
+
+  (:action ag0-hop-10
+    :parameters ()
+    :precondition (and (ag0-reached-9) (ag0-node-9-compromised) (ag0-node-9-at))
+    :effect (and (ag0-reached-10) (ag0-node-10-compromised) (ag0-node-10-at))
+  )
+
+  (:action ag0-hop-11
+    :parameters ()
+    :precondition (and (ag0-reached-10) (ag0-node-10-compromised) (ag0-node-10-at))
+    :effect (and (ag0-reached-11) (ag0-node-11-compromised) (ag0-node-11-at))
+  )
+
+  (:action ag0-hop-12
+    :parameters ()
+    :precondition (and (ag0-reached-11) (ag0-node-11-compromised) (ag0-node-11-at))
+    :effect (and (ag0-reached-12) (ag0-node-12-compromised) (ag0-node-12-at))
+  )
+
+  (:action ag0-hop-13
+    :parameters ()
+    :precondition (and (ag0-reached-12) (ag0-node-12-compromised) (ag0-node-12-at))
+    :effect (and (ag0-reached-13) (ag0-node-13-compromised) (ag0-node-13-at))
+  )
+
+  (:action ag0-hop-14
+    :parameters ()
+    :precondition (and (ag0-reached-13) (ag0-node-13-compromised) (ag0-node-13-at))
+    :effect (and (ag0-reached-14) (ag0-node-14-compromised) (ag0-node-14-at))
+  )
+
+  (:action ag0-hop-15
+    :parameters ()
+    :precondition (and (ag0-reached-14) (ag0-node-14-compromised) (ag0-node-14-at))
+    :effect (and (ag0-reached-15) (ag0-node-15-compromised) (ag0-node-15-at))
+  )
+
+  (:action ag0-hop-16
+    :parameters ()
+    :precondition (and (ag0-reached-15) (ag0-node-15-compromised) (ag0-node-15-at))
+    :effect (and (ag0-reached-16) (ag0-node-16-compromised) (ag0-node-16-at))
+  )
+
+  (:action ag0-hop-17
+    :parameters ()
+    :precondition (and (ag0-reached-16) (ag0-node-16-compromised) (ag0-node-16-at))
+    :effect (and (ag0-reached-17) (ag0-node-17-compromised) (ag0-node-17-at))
+  )
+
+  (:action ag0-hop-18
+    :parameters ()
+    :precondition (and (ag0-reached-17) (ag0-node-17-compromised) (ag0-node-17-at))
+    :effect (and (ag0-reached-18) (ag0-node-18-compromised) (ag0-node-18-at))
+  )
+
+  (:action ag0-hop-19
+    :parameters ()
+    :precondition (and (ag0-reached-18) (ag0-node-18-compromised) (ag0-node-18-at))
+    :effect (and (ag0-reached-19) (ag0-node-19-compromised) (ag0-node-19-at))
+  )
+
+  (:action ag0-hop-20
+    :parameters ()
+    :precondition (and (ag0-reached-19) (ag0-node-19-compromised) (ag0-node-19-at))
+    :effect (and (ag0-reached-20) (ag0-node-20-compromised) (ag0-node-20-at))
+  )
+
+  (:action ag0-hop-21
+    :parameters ()
+    :precondition (and (ag0-reached-20) (ag0-node-20-compromised) (ag0-node-20-at))
+    :effect (and (ag0-reached-21) (ag0-node-21-compromised) (ag0-node-21-at))
+  )
+
+  (:action ag0-hop-22
+    :parameters ()
+    :precondition (and (ag0-reached-21) (ag0-node-21-compromised) (ag0-node-21-at))
+    :effect (and (ag0-reached-22) (ag0-node-22-compromised) (ag0-node-22-at))
+  )
+
+  (:action ag0-hop-23
+    :parameters ()
+    :precondition (and (ag0-reached-22) (ag0-node-22-compromised) (ag0-node-22-at))
+    :effect (and (ag0-reached-23) (ag0-node-23-compromised) (ag0-node-23-at))
+  )
+
+  (:action ag0-hop-24
+    :parameters ()
+    :precondition (and (ag0-reached-23) (ag0-node-23-compromised) (ag0-node-23-at))
+    :effect (and (ag0-reached-24) (ag0-node-24-compromised) (ag0-node-24-at))
+  )
+
+  (:action ag0-hop-25
+    :parameters ()
+    :precondition (and (ag0-reached-24) (ag0-node-24-compromised) (ag0-node-24-at))
+    :effect (and (ag0-reached-25) (ag0-node-25-compromised) (ag0-node-25-at))
+  )
+
+  (:action ag0-hop-26
+    :parameters ()
+    :precondition (and (ag0-reached-25) (ag0-node-25-compromised) (ag0-node-25-at))
+    :effect (and (ag0-reached-26) (ag0-node-26-compromised) (ag0-node-26-at))
+  )
+
+  (:action ag0-hop-27
+    :parameters ()
+    :precondition (and (ag0-reached-26) (ag0-node-26-compromised) (ag0-node-26-at))
+    :effect (and (ag0-reached-27) (ag0-node-27-compromised) (ag0-node-27-at))
+  )
+
+  (:action ag0-hop-28
+    :parameters ()
+    :precondition (and (ag0-reached-27) (ag0-node-27-compromised) (ag0-node-27-at))
+    :effect (and (ag0-reached-28) (ag0-node-28-compromised) (ag0-node-28-at))
+  )
+
+  (:action ag0-hop-29
+    :parameters ()
+    :precondition (and (ag0-reached-28) (ag0-node-28-compromised) (ag0-node-28-at))
+    :effect (and (ag0-reached-29) (ag0-node-29-compromised) (ag0-node-29-at))
+  )
+
+  (:action ag0-hop-30
+    :parameters ()
+    :precondition (and (ag0-reached-29) (ag0-node-29-compromised) (ag0-node-29-at))
+    :effect (and (ag0-reached-30) (ag0-node-30-compromised) (ag0-node-30-at))
+  )
+
+  (:action ag0-hop-31
+    :parameters ()
+    :precondition (and (ag0-reached-30) (ag0-node-30-compromised) (ag0-node-30-at))
+    :effect (and (ag0-reached-31) (ag0-node-31-compromised) (ag0-node-31-at))
+  )
+
+  (:action ag0-hop-32
+    :parameters ()
+    :precondition (and (ag0-reached-31) (ag0-node-31-compromised) (ag0-node-31-at))
+    :effect (and (ag0-reached-32) (ag0-node-32-compromised) (ag0-node-32-at))
+  )
+
+  (:action ag0-hop-33
+    :parameters ()
+    :precondition (and (ag0-reached-32) (ag0-node-32-compromised) (ag0-node-32-at))
+    :effect (and (ag0-reached-33) (ag0-node-33-compromised) (ag0-node-33-at))
+  )
+
+  (:action ag0-hop-34
+    :parameters ()
+    :precondition (and (ag0-reached-33) (ag0-node-33-compromised) (ag0-node-33-at))
+    :effect (and (ag0-reached-34) (ag0-node-34-compromised) (ag0-node-34-at))
+  )
+
+  (:action ag0-hop-35
+    :parameters ()
+    :precondition (and (ag0-reached-34) (ag0-node-34-compromised) (ag0-node-34-at))
+    :effect (and (ag0-reached-35) (ag0-node-35-compromised) (ag0-node-35-at))
+  )
+
+  (:action ag0-hop-36
+    :parameters ()
+    :precondition (and (ag0-reached-35) (ag0-node-35-compromised) (ag0-node-35-at))
+    :effect (and (ag0-reached-36) (ag0-node-36-compromised) (ag0-node-36-at))
+  )
+
+  (:action ag0-hop-37
+    :parameters ()
+    :precondition (and (ag0-reached-36) (ag0-node-36-compromised) (ag0-node-36-at))
+    :effect (and (ag0-reached-37) (ag0-node-37-compromised) (ag0-node-37-at))
+  )
+
+  (:action ag0-hop-38
+    :parameters ()
+    :precondition (and (ag0-reached-37) (ag0-node-37-compromised) (ag0-node-37-at))
+    :effect (and (ag0-reached-38) (ag0-node-38-compromised) (ag0-node-38-at))
+  )
+
+  (:action ag0-hop-39
+    :parameters ()
+    :precondition (and (ag0-reached-38) (ag0-node-38-compromised) (ag0-node-38-at))
+    :effect (and (ag0-reached-39) (ag0-node-39-compromised) (ag0-node-39-at))
+  )
+
+  (:action ag0-hop-40
+    :parameters ()
+    :precondition (and (ag0-reached-39) (ag0-node-39-compromised) (ag0-node-39-at))
+    :effect (and (ag0-reached-40) (ag0-node-40-compromised) (ag0-node-40-at))
+  )
+
+  (:action ag0-hop-41
+    :parameters ()
+    :precondition (and (ag0-reached-40) (ag0-node-40-compromised) (ag0-node-40-at))
+    :effect (and (ag0-reached-41) (ag0-node-41-compromised) (ag0-node-41-at))
+  )
+
+  (:action ag0-hop-42
+    :parameters ()
+    :precondition (and (ag0-reached-41) (ag0-node-41-compromised) (ag0-node-41-at))
+    :effect (and (ag0-reached-42) (ag0-node-42-compromised) (ag0-node-42-at))
+  )
+
+  (:action ag0-hop-43
+    :parameters ()
+    :precondition (and (ag0-reached-42) (ag0-node-42-compromised) (ag0-node-42-at))
+    :effect (and (ag0-reached-43) (ag0-node-43-compromised) (ag0-node-43-at))
+  )
+
+  (:action ag0-hop-44
+    :parameters ()
+    :precondition (and (ag0-reached-43) (ag0-node-43-compromised) (ag0-node-43-at))
+    :effect (and (ag0-reached-44) (ag0-node-44-compromised) (ag0-node-44-at))
+  )
+
+  (:action ag0-hop-45
+    :parameters ()
+    :precondition (and (ag0-reached-44) (ag0-node-44-compromised) (ag0-node-44-at))
+    :effect (and (ag0-reached-45) (ag0-node-45-compromised) (ag0-node-45-at))
+  )
+
+  (:action ag0-hop-46
+    :parameters ()
+    :precondition (and (ag0-reached-45) (ag0-node-45-compromised) (ag0-node-45-at))
+    :effect (and (ag0-reached-46) (ag0-node-46-compromised) (ag0-node-46-at))
+  )
+
+  (:action ag0-hop-47
+    :parameters ()
+    :precondition (and (ag0-reached-46) (ag0-node-46-compromised) (ag0-node-46-at))
+    :effect (and (ag0-reached-47) (ag0-node-47-compromised) (ag0-node-47-at))
+  )
+
+  (:action ag0-hop-48
+    :parameters ()
+    :precondition (and (ag0-reached-47) (ag0-node-47-compromised) (ag0-node-47-at))
+    :effect (and (ag0-reached-48) (ag0-node-48-compromised) (ag0-node-48-at))
+  )
+
+  (:action ag0-hop-49
+    :parameters ()
+    :precondition (and (ag0-reached-48) (ag0-node-48-compromised) (ag0-node-48-at))
+    :effect (and (ag0-reached-49) (ag0-node-49-compromised) (ag0-node-49-at))
+  )
+
+  (:action ag0-exploit
+    :parameters ()
+    :precondition (and (ag0-reached-49) (ag0-node-49-at))
+    :effect (ag0-basic-fault-0)
+  )
+
+  (:action ft0-escalate-1
+    :parameters ()
+    :precondition (ag0-basic-fault-0)
+    :effect (ag0-basic-fault-1)
+  )
+
+  (:action ft0-escalate-2
+    :parameters ()
+    :precondition (ag0-basic-fault-1)
+    :effect (ag0-basic-fault-2)
+  )
+
+  (:action ft0-escalate-3
+    :parameters ()
+    :precondition (ag0-basic-fault-2)
+    :effect (ag0-basic-fault-3)
+  )
+
+  (:action ft0-escalate-4
+    :parameters ()
+    :precondition (ag0-basic-fault-3)
+    :effect (ag0-basic-fault-4)
+  )
+
+  (:action ft0-escalate-5
+    :parameters ()
+    :precondition (ag0-basic-fault-4)
+    :effect (ag0-basic-fault-5)
+  )
+
+  (:action ft0-escalate-6
+    :parameters ()
+    :precondition (ag0-basic-fault-5)
+    :effect (ag0-basic-fault-6)
+  )
+
+  (:action ft0-escalate-7
+    :parameters ()
+    :precondition (ag0-basic-fault-6)
+    :effect (ag0-basic-fault-7)
+  )
+
+  (:action ft0-escalate-8
+    :parameters ()
+    :precondition (ag0-basic-fault-7)
+    :effect (ag0-basic-fault-8)
+  )
+
+  (:action ft0-escalate-9
+    :parameters ()
+    :precondition (ag0-basic-fault-8)
+    :effect (ag0-basic-fault-9)
+  )
+
+  (:action ft0-escalate-10
+    :parameters ()
+    :precondition (ag0-basic-fault-9)
+    :effect (ag0-basic-fault-10)
+  )
+
+  (:action ft0-escalate-11
+    :parameters ()
+    :precondition (ag0-basic-fault-10)
+    :effect (ag0-basic-fault-11)
+  )
+
+  (:action ft0-escalate-12
+    :parameters ()
+    :precondition (ag0-basic-fault-11)
+    :effect (ag0-basic-fault-12)
+  )
+
+  (:action ft0-escalate-13
+    :parameters ()
+    :precondition (ag0-basic-fault-12)
+    :effect (ag0-basic-fault-13)
+  )
+
+  (:action ft0-escalate-14
+    :parameters ()
+    :precondition (ag0-basic-fault-13)
+    :effect (ag0-basic-fault-14)
+  )
+
+  (:action ft0-escalate-15
+    :parameters ()
+    :precondition (ag0-basic-fault-14)
+    :effect (ag0-basic-fault-15)
+  )
+
+  (:action ft0-escalate-16
+    :parameters ()
+    :precondition (ag0-basic-fault-15)
+    :effect (ag0-basic-fault-16)
+  )
+
+  (:action ft0-escalate-17
+    :parameters ()
+    :precondition (ag0-basic-fault-16)
+    :effect (ag0-basic-fault-17)
+  )
+
+  (:action ft0-escalate-18
+    :parameters ()
+    :precondition (ag0-basic-fault-17)
+    :effect (ag0-basic-fault-18)
+  )
+
+  (:action ft0-escalate-19
+    :parameters ()
+    :precondition (ag0-basic-fault-18)
+    :effect (ag0-basic-fault-19)
+  )
+
+  (:action ft0-escalate-20
+    :parameters ()
+    :precondition (ag0-basic-fault-19)
+    :effect (ag0-basic-fault-20)
+  )
+
+  (:action ft0-escalate-21
+    :parameters ()
+    :precondition (ag0-basic-fault-20)
+    :effect (ag0-basic-fault-21)
+  )
+
+  (:action ft0-escalate-22
+    :parameters ()
+    :precondition (ag0-basic-fault-21)
+    :effect (ag0-basic-fault-22)
+  )
+
+  (:action ft0-escalate-23
+    :parameters ()
+    :precondition (ag0-basic-fault-22)
+    :effect (ag0-basic-fault-23)
+  )
+
+  (:action ft0-escalate-24
+    :parameters ()
+    :precondition (ag0-basic-fault-23)
+    :effect (ag0-basic-fault-24)
+  )
+
+  (:action ft0-escalate-25
+    :parameters ()
+    :precondition (ag0-basic-fault-24)
+    :effect (ag0-basic-fault-25)
+  )
+
+  (:action ft0-escalate-26
+    :parameters ()
+    :precondition (ag0-basic-fault-25)
+    :effect (ag0-basic-fault-26)
+  )
+
+  (:action ft0-escalate-27
+    :parameters ()
+    :precondition (ag0-basic-fault-26)
+    :effect (ag0-basic-fault-27)
+  )
+
+  (:action ft0-escalate-28
+    :parameters ()
+    :precondition (ag0-basic-fault-27)
+    :effect (ag0-basic-fault-28)
+  )
+
+  (:action ft0-escalate-29
+    :parameters ()
+    :precondition (ag0-basic-fault-28)
+    :effect (ag0-basic-fault-29)
+  )
+
+  (:action ft0-escalate-30
+    :parameters ()
+    :precondition (ag0-basic-fault-29)
+    :effect (ag0-basic-fault-30)
+  )
+
+  (:action ft0-escalate-31
+    :parameters ()
+    :precondition (ag0-basic-fault-30)
+    :effect (ag0-basic-fault-31)
+  )
+
+  (:action ft0-escalate-32
+    :parameters ()
+    :precondition (ag0-basic-fault-31)
+    :effect (ag0-basic-fault-32)
+  )
+
+  (:action ft0-escalate-33
+    :parameters ()
+    :precondition (ag0-basic-fault-32)
+    :effect (ag0-basic-fault-33)
+  )
+
+  (:action ft0-escalate-34
+    :parameters ()
+    :precondition (ag0-basic-fault-33)
+    :effect (ag0-basic-fault-34)
+  )
+
+  (:action ft0-escalate-35
+    :parameters ()
+    :precondition (ag0-basic-fault-34)
+    :effect (ag0-basic-fault-35)
+  )
+
+  (:action ft0-escalate-36
+    :parameters ()
+    :precondition (ag0-basic-fault-35)
+    :effect (ag0-basic-fault-36)
+  )
+
+  (:action ft0-escalate-37
+    :parameters ()
+    :precondition (ag0-basic-fault-36)
+    :effect (ag0-basic-fault-37)
+  )
+
+  (:action ft0-escalate-38
+    :parameters ()
+    :precondition (ag0-basic-fault-37)
+    :effect (ag0-basic-fault-38)
+  )
+
+  (:action ft0-escalate-39
+    :parameters ()
+    :precondition (ag0-basic-fault-38)
+    :effect (ag0-basic-fault-39)
+  )
+
+  (:action ft0-escalate-40
+    :parameters ()
+    :precondition (ag0-basic-fault-39)
+    :effect (ag0-basic-fault-40)
+  )
+
+  (:action ft0-escalate-41
+    :parameters ()
+    :precondition (ag0-basic-fault-40)
+    :effect (ag0-basic-fault-41)
+  )
+
+  (:action ft0-escalate-42
+    :parameters ()
+    :precondition (ag0-basic-fault-41)
+    :effect (ag0-basic-fault-42)
+  )
+
+  (:action ft0-escalate-43
+    :parameters ()
+    :precondition (ag0-basic-fault-42)
+    :effect (ag0-basic-fault-43)
+  )
+
+  (:action ft0-escalate-44
+    :parameters ()
+    :precondition (ag0-basic-fault-43)
+    :effect (ag0-basic-fault-44)
+  )
+
+  (:action ft0-escalate-45
+    :parameters ()
+    :precondition (ag0-basic-fault-44)
+    :effect (ag0-basic-fault-45)
+  )
+
+  (:action ft0-escalate-46
+    :parameters ()
+    :precondition (ag0-basic-fault-45)
+    :effect (ag0-basic-fault-46)
+  )
+
+  (:action ft0-escalate-47
+    :parameters ()
+    :precondition (ag0-basic-fault-46)
+    :effect (ag0-basic-fault-47)
+  )
+
+  (:action ft0-escalate-48
+    :parameters ()
+    :precondition (ag0-basic-fault-47)
+    :effect (ag0-basic-fault-48)
+  )
+
+  (:action ft0-escalate-49
+    :parameters ()
+    :precondition (ag0-basic-fault-48)
+    :effect (ag0-basic-fault-49)
+  )
+
+  (:action ft0-intermediate-action
+    :parameters ()
+    :precondition (ag0-basic-fault-49)
+    :effect (ft0-intermediate)
+  )
+
+  (:action ft0-top-fault-action
+    :parameters ()
+    :precondition (ft0-intermediate)
+    :effect (ft0-top-fault)
+  )
+
+  (:action et0-activate
+    :parameters ()
+    :precondition (ft0-top-fault)
+    :effect (and (et0-active) (et0-time-0))
+  )
+
+  (:action et0-b0-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-0) (et0-b0-yes-decision))
+    :effect (and (et0-time-1) (et0-b0-done))
+  )
+
+  (:action et0-b0-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-0))
+    :effect (and (et0-time-1) (et0-b0-done))
+  )
+
+  (:action et0-b1-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-1) (et0-b1-yes-decision))
+    :effect (and (et0-time-2) (et0-b1-done))
+  )
+
+  (:action et0-b1-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-1))
+    :effect (and (et0-time-2) (et0-b1-done))
+  )
+
+  (:action et0-b2-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-2) (et0-b2-yes-decision))
+    :effect (and (et0-time-3) (et0-b2-done))
+  )
+
+  (:action et0-b2-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-2))
+    :effect (and (et0-time-3) (et0-b2-done))
+  )
+
+  (:action et0-b3-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-3) (et0-b3-yes-decision))
+    :effect (and (et0-time-4) (et0-b3-done))
+  )
+
+  (:action et0-b3-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-3))
+    :effect (and (et0-time-4) (et0-b3-done))
+  )
+
+  (:action et0-b4-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-4) (et0-b4-yes-decision))
+    :effect (and (et0-time-5) (et0-b4-done))
+  )
+
+  (:action et0-b4-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-4))
+    :effect (and (et0-time-5) (et0-b4-done))
+  )
+
+  (:action et0-b5-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-5) (et0-b5-yes-decision))
+    :effect (and (et0-time-6) (et0-b5-done))
+  )
+
+  (:action et0-b5-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-5))
+    :effect (and (et0-time-6) (et0-b5-done))
+  )
+
+  (:action et0-b6-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-6) (et0-b6-yes-decision))
+    :effect (and (et0-time-7) (et0-b6-done))
+  )
+
+  (:action et0-b6-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-6))
+    :effect (and (et0-time-7) (et0-b6-done))
+  )
+
+  (:action et0-b7-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-7) (et0-b7-yes-decision))
+    :effect (and (et0-time-8) (et0-b7-done))
+  )
+
+  (:action et0-b7-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-7))
+    :effect (and (et0-time-8) (et0-b7-done))
+  )
+
+  (:action et0-b8-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-8) (et0-b8-yes-decision))
+    :effect (and (et0-time-9) (et0-b8-done))
+  )
+
+  (:action et0-b8-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-8))
+    :effect (and (et0-time-9) (et0-b8-done))
+  )
+
+  (:action et0-b9-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-9) (et0-b9-yes-decision))
+    :effect (and (et0-time-10) (et0-b9-done))
+  )
+
+  (:action et0-b9-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-9))
+    :effect (and (et0-time-10) (et0-b9-done))
+  )
+
+  (:action et0-b10-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-10) (et0-b10-yes-decision))
+    :effect (and (et0-time-11) (et0-b10-done))
+  )
+
+  (:action et0-b10-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-10))
+    :effect (and (et0-time-11) (et0-b10-done))
+  )
+
+  (:action et0-b11-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-11) (et0-b11-yes-decision))
+    :effect (and (et0-time-12) (et0-b11-done))
+  )
+
+  (:action et0-b11-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-11))
+    :effect (and (et0-time-12) (et0-b11-done))
+  )
+
+  (:action et0-b12-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-12) (et0-b12-yes-decision))
+    :effect (and (et0-time-13) (et0-b12-done))
+  )
+
+  (:action et0-b12-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-12))
+    :effect (and (et0-time-13) (et0-b12-done))
+  )
+
+  (:action et0-b13-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-13) (et0-b13-yes-decision))
+    :effect (and (et0-time-14) (et0-b13-done))
+  )
+
+  (:action et0-b13-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-13))
+    :effect (and (et0-time-14) (et0-b13-done))
+  )
+
+  (:action et0-b14-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-14) (et0-b14-yes-decision))
+    :effect (and (et0-time-15) (et0-b14-done))
+  )
+
+  (:action et0-b14-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-14))
+    :effect (and (et0-time-15) (et0-b14-done))
+  )
+
+  (:action et0-b15-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-15) (et0-b15-yes-decision))
+    :effect (and (et0-time-16) (et0-b15-done))
+  )
+
+  (:action et0-b15-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-15))
+    :effect (and (et0-time-16) (et0-b15-done))
+  )
+
+  (:action et0-b16-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-16) (et0-b16-yes-decision))
+    :effect (and (et0-time-17) (et0-b16-done))
+  )
+
+  (:action et0-b16-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-16))
+    :effect (and (et0-time-17) (et0-b16-done))
+  )
+
+  (:action et0-b17-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-17) (et0-b17-yes-decision))
+    :effect (and (et0-time-18) (et0-b17-done))
+  )
+
+  (:action et0-b17-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-17))
+    :effect (and (et0-time-18) (et0-b17-done))
+  )
+
+  (:action et0-b18-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-18) (et0-b18-yes-decision))
+    :effect (and (et0-time-19) (et0-b18-done))
+  )
+
+  (:action et0-b18-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-18))
+    :effect (and (et0-time-19) (et0-b18-done))
+  )
+
+  (:action et0-b19-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-19) (et0-b19-yes-decision))
+    :effect (and (et0-time-20) (et0-b19-done))
+  )
+
+  (:action et0-b19-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-19))
+    :effect (and (et0-time-20) (et0-b19-done))
+  )
+
+  (:action et0-b20-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-20) (et0-b20-yes-decision))
+    :effect (and (et0-time-21) (et0-b20-done))
+  )
+
+  (:action et0-b20-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-20))
+    :effect (and (et0-time-21) (et0-b20-done))
+  )
+
+  (:action et0-b21-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-21) (et0-b21-yes-decision))
+    :effect (and (et0-time-22) (et0-b21-done))
+  )
+
+  (:action et0-b21-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-21))
+    :effect (and (et0-time-22) (et0-b21-done))
+  )
+
+  (:action et0-b22-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-22) (et0-b22-yes-decision))
+    :effect (and (et0-time-23) (et0-b22-done))
+  )
+
+  (:action et0-b22-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-22))
+    :effect (and (et0-time-23) (et0-b22-done))
+  )
+
+  (:action et0-b23-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-23) (et0-b23-yes-decision))
+    :effect (and (et0-time-24) (et0-b23-done))
+  )
+
+  (:action et0-b23-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-23))
+    :effect (and (et0-time-24) (et0-b23-done))
+  )
+
+  (:action et0-b24-yes
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-24) (et0-b24-yes-decision))
+    :effect (and (et0-time-25) (et0-b24-done))
+  )
+
+  (:action et0-b24-no
+    :parameters ()
+    :precondition (and (et0-active) (et0-time-24))
+    :effect (and (et0-time-25) (et0-b24-done) (et0-ws-exposed))
+  )
+
+  (:action et0-finish
+    :parameters ()
+    :precondition (et0-time-25)
+    :effect (et0-done)
+  )
+
+  (:action ag1-scan
+    :parameters ()
+    :precondition (and (ag1-node-0-at) (ag1-node-0-compromised))
+    :effect (ag1-reached-0)
+  )
+
+  (:action ag1-hop-1
+    :parameters ()
+    :precondition (and (ag1-reached-0) (ag1-node-0-compromised) (ag1-node-0-at))
+    :effect (and (ag1-reached-1) (ag1-node-1-compromised) (ag1-node-1-at))
+  )
+
+  (:action ag1-hop-2
+    :parameters ()
+    :precondition (and (ag1-reached-1) (ag1-node-1-compromised) (ag1-node-1-at))
+    :effect (and (ag1-reached-2) (ag1-node-2-compromised) (ag1-node-2-at))
+  )
+
+  (:action ag1-hop-3
+    :parameters ()
+    :precondition (and (ag1-reached-2) (ag1-node-2-compromised) (ag1-node-2-at))
+    :effect (and (ag1-reached-3) (ag1-node-3-compromised) (ag1-node-3-at))
+  )
+
+  (:action ag1-hop-4
+    :parameters ()
+    :precondition (and (ag1-reached-3) (ag1-node-3-compromised) (ag1-node-3-at))
+    :effect (and (ag1-reached-4) (ag1-node-4-compromised) (ag1-node-4-at))
+  )
+
+  (:action ag1-hop-5
+    :parameters ()
+    :precondition (and (ag1-reached-4) (ag1-node-4-compromised) (ag1-node-4-at))
+    :effect (and (ag1-reached-5) (ag1-node-5-compromised) (ag1-node-5-at))
+  )
+
+  (:action ag1-hop-6
+    :parameters ()
+    :precondition (and (ag1-reached-5) (ag1-node-5-compromised) (ag1-node-5-at))
+    :effect (and (ag1-reached-6) (ag1-node-6-compromised) (ag1-node-6-at))
+  )
+
+  (:action ag1-hop-7
+    :parameters ()
+    :precondition (and (ag1-reached-6) (ag1-node-6-compromised) (ag1-node-6-at))
+    :effect (and (ag1-reached-7) (ag1-node-7-compromised) (ag1-node-7-at))
+  )
+
+  (:action ag1-hop-8
+    :parameters ()
+    :precondition (and (ag1-reached-7) (ag1-node-7-compromised) (ag1-node-7-at))
+    :effect (and (ag1-reached-8) (ag1-node-8-compromised) (ag1-node-8-at))
+  )
+
+  (:action ag1-hop-9
+    :parameters ()
+    :precondition (and (ag1-reached-8) (ag1-node-8-compromised) (ag1-node-8-at))
+    :effect (and (ag1-reached-9) (ag1-node-9-compromised) (ag1-node-9-at))
+  )
+
+  (:action ag1-hop-10
+    :parameters ()
+    :precondition (and (ag1-reached-9) (ag1-node-9-compromised) (ag1-node-9-at))
+    :effect (and (ag1-reached-10) (ag1-node-10-compromised) (ag1-node-10-at))
+  )
+
+  (:action ag1-hop-11
+    :parameters ()
+    :precondition (and (ag1-reached-10) (ag1-node-10-compromised) (ag1-node-10-at))
+    :effect (and (ag1-reached-11) (ag1-node-11-compromised) (ag1-node-11-at))
+  )
+
+  (:action ag1-hop-12
+    :parameters ()
+    :precondition (and (ag1-reached-11) (ag1-node-11-compromised) (ag1-node-11-at))
+    :effect (and (ag1-reached-12) (ag1-node-12-compromised) (ag1-node-12-at))
+  )
+
+  (:action ag1-hop-13
+    :parameters ()
+    :precondition (and (ag1-reached-12) (ag1-node-12-compromised) (ag1-node-12-at))
+    :effect (and (ag1-reached-13) (ag1-node-13-compromised) (ag1-node-13-at))
+  )
+
+  (:action ag1-hop-14
+    :parameters ()
+    :precondition (and (ag1-reached-13) (ag1-node-13-compromised) (ag1-node-13-at))
+    :effect (and (ag1-reached-14) (ag1-node-14-compromised) (ag1-node-14-at))
+  )
+
+  (:action ag1-hop-15
+    :parameters ()
+    :precondition (and (ag1-reached-14) (ag1-node-14-compromised) (ag1-node-14-at))
+    :effect (and (ag1-reached-15) (ag1-node-15-compromised) (ag1-node-15-at))
+  )
+
+  (:action ag1-hop-16
+    :parameters ()
+    :precondition (and (ag1-reached-15) (ag1-node-15-compromised) (ag1-node-15-at))
+    :effect (and (ag1-reached-16) (ag1-node-16-compromised) (ag1-node-16-at))
+  )
+
+  (:action ag1-hop-17
+    :parameters ()
+    :precondition (and (ag1-reached-16) (ag1-node-16-compromised) (ag1-node-16-at))
+    :effect (and (ag1-reached-17) (ag1-node-17-compromised) (ag1-node-17-at))
+  )
+
+  (:action ag1-hop-18
+    :parameters ()
+    :precondition (and (ag1-reached-17) (ag1-node-17-compromised) (ag1-node-17-at))
+    :effect (and (ag1-reached-18) (ag1-node-18-compromised) (ag1-node-18-at))
+  )
+
+  (:action ag1-hop-19
+    :parameters ()
+    :precondition (and (ag1-reached-18) (ag1-node-18-compromised) (ag1-node-18-at))
+    :effect (and (ag1-reached-19) (ag1-node-19-compromised) (ag1-node-19-at))
+  )
+
+  (:action ag1-hop-20
+    :parameters ()
+    :precondition (and (ag1-reached-19) (ag1-node-19-compromised) (ag1-node-19-at))
+    :effect (and (ag1-reached-20) (ag1-node-20-compromised) (ag1-node-20-at))
+  )
+
+  (:action ag1-hop-21
+    :parameters ()
+    :precondition (and (ag1-reached-20) (ag1-node-20-compromised) (ag1-node-20-at))
+    :effect (and (ag1-reached-21) (ag1-node-21-compromised) (ag1-node-21-at))
+  )
+
+  (:action ag1-hop-22
+    :parameters ()
+    :precondition (and (ag1-reached-21) (ag1-node-21-compromised) (ag1-node-21-at))
+    :effect (and (ag1-reached-22) (ag1-node-22-compromised) (ag1-node-22-at))
+  )
+
+  (:action ag1-hop-23
+    :parameters ()
+    :precondition (and (ag1-reached-22) (ag1-node-22-compromised) (ag1-node-22-at))
+    :effect (and (ag1-reached-23) (ag1-node-23-compromised) (ag1-node-23-at))
+  )
+
+  (:action ag1-hop-24
+    :parameters ()
+    :precondition (and (ag1-reached-23) (ag1-node-23-compromised) (ag1-node-23-at))
+    :effect (and (ag1-reached-24) (ag1-node-24-compromised) (ag1-node-24-at))
+  )
+
+  (:action ag1-hop-25
+    :parameters ()
+    :precondition (and (ag1-reached-24) (ag1-node-24-compromised) (ag1-node-24-at))
+    :effect (and (ag1-reached-25) (ag1-node-25-compromised) (ag1-node-25-at))
+  )
+
+  (:action ag1-hop-26
+    :parameters ()
+    :precondition (and (ag1-reached-25) (ag1-node-25-compromised) (ag1-node-25-at))
+    :effect (and (ag1-reached-26) (ag1-node-26-compromised) (ag1-node-26-at))
+  )
+
+  (:action ag1-hop-27
+    :parameters ()
+    :precondition (and (ag1-reached-26) (ag1-node-26-compromised) (ag1-node-26-at))
+    :effect (and (ag1-reached-27) (ag1-node-27-compromised) (ag1-node-27-at))
+  )
+
+  (:action ag1-hop-28
+    :parameters ()
+    :precondition (and (ag1-reached-27) (ag1-node-27-compromised) (ag1-node-27-at))
+    :effect (and (ag1-reached-28) (ag1-node-28-compromised) (ag1-node-28-at))
+  )
+
+  (:action ag1-hop-29
+    :parameters ()
+    :precondition (and (ag1-reached-28) (ag1-node-28-compromised) (ag1-node-28-at))
+    :effect (and (ag1-reached-29) (ag1-node-29-compromised) (ag1-node-29-at))
+  )
+
+  (:action ag1-hop-30
+    :parameters ()
+    :precondition (and (ag1-reached-29) (ag1-node-29-compromised) (ag1-node-29-at))
+    :effect (and (ag1-reached-30) (ag1-node-30-compromised) (ag1-node-30-at))
+  )
+
+  (:action ag1-hop-31
+    :parameters ()
+    :precondition (and (ag1-reached-30) (ag1-node-30-compromised) (ag1-node-30-at))
+    :effect (and (ag1-reached-31) (ag1-node-31-compromised) (ag1-node-31-at))
+  )
+
+  (:action ag1-hop-32
+    :parameters ()
+    :precondition (and (ag1-reached-31) (ag1-node-31-compromised) (ag1-node-31-at))
+    :effect (and (ag1-reached-32) (ag1-node-32-compromised) (ag1-node-32-at))
+  )
+
+  (:action ag1-hop-33
+    :parameters ()
+    :precondition (and (ag1-reached-32) (ag1-node-32-compromised) (ag1-node-32-at))
+    :effect (and (ag1-reached-33) (ag1-node-33-compromised) (ag1-node-33-at))
+  )
+
+  (:action ag1-hop-34
+    :parameters ()
+    :precondition (and (ag1-reached-33) (ag1-node-33-compromised) (ag1-node-33-at))
+    :effect (and (ag1-reached-34) (ag1-node-34-compromised) (ag1-node-34-at))
+  )
+
+  (:action ag1-hop-35
+    :parameters ()
+    :precondition (and (ag1-reached-34) (ag1-node-34-compromised) (ag1-node-34-at))
+    :effect (and (ag1-reached-35) (ag1-node-35-compromised) (ag1-node-35-at))
+  )
+
+  (:action ag1-hop-36
+    :parameters ()
+    :precondition (and (ag1-reached-35) (ag1-node-35-compromised) (ag1-node-35-at))
+    :effect (and (ag1-reached-36) (ag1-node-36-compromised) (ag1-node-36-at))
+  )
+
+  (:action ag1-hop-37
+    :parameters ()
+    :precondition (and (ag1-reached-36) (ag1-node-36-compromised) (ag1-node-36-at))
+    :effect (and (ag1-reached-37) (ag1-node-37-compromised) (ag1-node-37-at))
+  )
+
+  (:action ag1-hop-38
+    :parameters ()
+    :precondition (and (ag1-reached-37) (ag1-node-37-compromised) (ag1-node-37-at))
+    :effect (and (ag1-reached-38) (ag1-node-38-compromised) (ag1-node-38-at))
+  )
+
+  (:action ag1-hop-39
+    :parameters ()
+    :precondition (and (ag1-reached-38) (ag1-node-38-compromised) (ag1-node-38-at))
+    :effect (and (ag1-reached-39) (ag1-node-39-compromised) (ag1-node-39-at))
+  )
+
+  (:action ag1-hop-40
+    :parameters ()
+    :precondition (and (ag1-reached-39) (ag1-node-39-compromised) (ag1-node-39-at))
+    :effect (and (ag1-reached-40) (ag1-node-40-compromised) (ag1-node-40-at))
+  )
+
+  (:action ag1-hop-41
+    :parameters ()
+    :precondition (and (ag1-reached-40) (ag1-node-40-compromised) (ag1-node-40-at))
+    :effect (and (ag1-reached-41) (ag1-node-41-compromised) (ag1-node-41-at))
+  )
+
+  (:action ag1-hop-42
+    :parameters ()
+    :precondition (and (ag1-reached-41) (ag1-node-41-compromised) (ag1-node-41-at))
+    :effect (and (ag1-reached-42) (ag1-node-42-compromised) (ag1-node-42-at))
+  )
+
+  (:action ag1-hop-43
+    :parameters ()
+    :precondition (and (ag1-reached-42) (ag1-node-42-compromised) (ag1-node-42-at))
+    :effect (and (ag1-reached-43) (ag1-node-43-compromised) (ag1-node-43-at))
+  )
+
+  (:action ag1-hop-44
+    :parameters ()
+    :precondition (and (ag1-reached-43) (ag1-node-43-compromised) (ag1-node-43-at))
+    :effect (and (ag1-reached-44) (ag1-node-44-compromised) (ag1-node-44-at))
+  )
+
+  (:action ag1-hop-45
+    :parameters ()
+    :precondition (and (ag1-reached-44) (ag1-node-44-compromised) (ag1-node-44-at))
+    :effect (and (ag1-reached-45) (ag1-node-45-compromised) (ag1-node-45-at))
+  )
+
+  (:action ag1-hop-46
+    :parameters ()
+    :precondition (and (ag1-reached-45) (ag1-node-45-compromised) (ag1-node-45-at))
+    :effect (and (ag1-reached-46) (ag1-node-46-compromised) (ag1-node-46-at))
+  )
+
+  (:action ag1-hop-47
+    :parameters ()
+    :precondition (and (ag1-reached-46) (ag1-node-46-compromised) (ag1-node-46-at))
+    :effect (and (ag1-reached-47) (ag1-node-47-compromised) (ag1-node-47-at))
+  )
+
+  (:action ag1-hop-48
+    :parameters ()
+    :precondition (and (ag1-reached-47) (ag1-node-47-compromised) (ag1-node-47-at))
+    :effect (and (ag1-reached-48) (ag1-node-48-compromised) (ag1-node-48-at))
+  )
+
+  (:action ag1-hop-49
+    :parameters ()
+    :precondition (and (ag1-reached-48) (ag1-node-48-compromised) (ag1-node-48-at))
+    :effect (and (ag1-reached-49) (ag1-node-49-compromised) (ag1-node-49-at))
+  )
+
+  (:action ag1-exploit
+    :parameters ()
+    :precondition (and (ag1-reached-49) (ag1-node-49-at))
+    :effect (ag1-basic-fault-0)
+  )
+
+  (:action ft1-escalate-1
+    :parameters ()
+    :precondition (ag1-basic-fault-0)
+    :effect (ag1-basic-fault-1)
+  )
+
+  (:action ft1-escalate-2
+    :parameters ()
+    :precondition (ag1-basic-fault-1)
+    :effect (ag1-basic-fault-2)
+  )
+
+  (:action ft1-escalate-3
+    :parameters ()
+    :precondition (ag1-basic-fault-2)
+    :effect (ag1-basic-fault-3)
+  )
+
+  (:action ft1-escalate-4
+    :parameters ()
+    :precondition (ag1-basic-fault-3)
+    :effect (ag1-basic-fault-4)
+  )
+
+  (:action ft1-escalate-5
+    :parameters ()
+    :precondition (ag1-basic-fault-4)
+    :effect (ag1-basic-fault-5)
+  )
+
+  (:action ft1-escalate-6
+    :parameters ()
+    :precondition (ag1-basic-fault-5)
+    :effect (ag1-basic-fault-6)
+  )
+
+  (:action ft1-escalate-7
+    :parameters ()
+    :precondition (ag1-basic-fault-6)
+    :effect (ag1-basic-fault-7)
+  )
+
+  (:action ft1-escalate-8
+    :parameters ()
+    :precondition (ag1-basic-fault-7)
+    :effect (ag1-basic-fault-8)
+  )
+
+  (:action ft1-escalate-9
+    :parameters ()
+    :precondition (ag1-basic-fault-8)
+    :effect (ag1-basic-fault-9)
+  )
+
+  (:action ft1-escalate-10
+    :parameters ()
+    :precondition (ag1-basic-fault-9)
+    :effect (ag1-basic-fault-10)
+  )
+
+  (:action ft1-escalate-11
+    :parameters ()
+    :precondition (ag1-basic-fault-10)
+    :effect (ag1-basic-fault-11)
+  )
+
+  (:action ft1-escalate-12
+    :parameters ()
+    :precondition (ag1-basic-fault-11)
+    :effect (ag1-basic-fault-12)
+  )
+
+  (:action ft1-escalate-13
+    :parameters ()
+    :precondition (ag1-basic-fault-12)
+    :effect (ag1-basic-fault-13)
+  )
+
+  (:action ft1-escalate-14
+    :parameters ()
+    :precondition (ag1-basic-fault-13)
+    :effect (ag1-basic-fault-14)
+  )
+
+  (:action ft1-escalate-15
+    :parameters ()
+    :precondition (ag1-basic-fault-14)
+    :effect (ag1-basic-fault-15)
+  )
+
+  (:action ft1-escalate-16
+    :parameters ()
+    :precondition (ag1-basic-fault-15)
+    :effect (ag1-basic-fault-16)
+  )
+
+  (:action ft1-escalate-17
+    :parameters ()
+    :precondition (ag1-basic-fault-16)
+    :effect (ag1-basic-fault-17)
+  )
+
+  (:action ft1-escalate-18
+    :parameters ()
+    :precondition (ag1-basic-fault-17)
+    :effect (ag1-basic-fault-18)
+  )
+
+  (:action ft1-escalate-19
+    :parameters ()
+    :precondition (ag1-basic-fault-18)
+    :effect (ag1-basic-fault-19)
+  )
+
+  (:action ft1-escalate-20
+    :parameters ()
+    :precondition (ag1-basic-fault-19)
+    :effect (ag1-basic-fault-20)
+  )
+
+  (:action ft1-escalate-21
+    :parameters ()
+    :precondition (ag1-basic-fault-20)
+    :effect (ag1-basic-fault-21)
+  )
+
+  (:action ft1-escalate-22
+    :parameters ()
+    :precondition (ag1-basic-fault-21)
+    :effect (ag1-basic-fault-22)
+  )
+
+  (:action ft1-escalate-23
+    :parameters ()
+    :precondition (ag1-basic-fault-22)
+    :effect (ag1-basic-fault-23)
+  )
+
+  (:action ft1-escalate-24
+    :parameters ()
+    :precondition (ag1-basic-fault-23)
+    :effect (ag1-basic-fault-24)
+  )
+
+  (:action ft1-escalate-25
+    :parameters ()
+    :precondition (ag1-basic-fault-24)
+    :effect (ag1-basic-fault-25)
+  )
+
+  (:action ft1-escalate-26
+    :parameters ()
+    :precondition (ag1-basic-fault-25)
+    :effect (ag1-basic-fault-26)
+  )
+
+  (:action ft1-escalate-27
+    :parameters ()
+    :precondition (ag1-basic-fault-26)
+    :effect (ag1-basic-fault-27)
+  )
+
+  (:action ft1-escalate-28
+    :parameters ()
+    :precondition (ag1-basic-fault-27)
+    :effect (ag1-basic-fault-28)
+  )
+
+  (:action ft1-escalate-29
+    :parameters ()
+    :precondition (ag1-basic-fault-28)
+    :effect (ag1-basic-fault-29)
+  )
+
+  (:action ft1-escalate-30
+    :parameters ()
+    :precondition (ag1-basic-fault-29)
+    :effect (ag1-basic-fault-30)
+  )
+
+  (:action ft1-escalate-31
+    :parameters ()
+    :precondition (ag1-basic-fault-30)
+    :effect (ag1-basic-fault-31)
+  )
+
+  (:action ft1-escalate-32
+    :parameters ()
+    :precondition (ag1-basic-fault-31)
+    :effect (ag1-basic-fault-32)
+  )
+
+  (:action ft1-escalate-33
+    :parameters ()
+    :precondition (ag1-basic-fault-32)
+    :effect (ag1-basic-fault-33)
+  )
+
+  (:action ft1-escalate-34
+    :parameters ()
+    :precondition (ag1-basic-fault-33)
+    :effect (ag1-basic-fault-34)
+  )
+
+  (:action ft1-escalate-35
+    :parameters ()
+    :precondition (ag1-basic-fault-34)
+    :effect (ag1-basic-fault-35)
+  )
+
+  (:action ft1-escalate-36
+    :parameters ()
+    :precondition (ag1-basic-fault-35)
+    :effect (ag1-basic-fault-36)
+  )
+
+  (:action ft1-escalate-37
+    :parameters ()
+    :precondition (ag1-basic-fault-36)
+    :effect (ag1-basic-fault-37)
+  )
+
+  (:action ft1-escalate-38
+    :parameters ()
+    :precondition (ag1-basic-fault-37)
+    :effect (ag1-basic-fault-38)
+  )
+
+  (:action ft1-escalate-39
+    :parameters ()
+    :precondition (ag1-basic-fault-38)
+    :effect (ag1-basic-fault-39)
+  )
+
+  (:action ft1-escalate-40
+    :parameters ()
+    :precondition (ag1-basic-fault-39)
+    :effect (ag1-basic-fault-40)
+  )
+
+  (:action ft1-escalate-41
+    :parameters ()
+    :precondition (ag1-basic-fault-40)
+    :effect (ag1-basic-fault-41)
+  )
+
+  (:action ft1-escalate-42
+    :parameters ()
+    :precondition (ag1-basic-fault-41)
+    :effect (ag1-basic-fault-42)
+  )
+
+  (:action ft1-escalate-43
+    :parameters ()
+    :precondition (ag1-basic-fault-42)
+    :effect (ag1-basic-fault-43)
+  )
+
+  (:action ft1-escalate-44
+    :parameters ()
+    :precondition (ag1-basic-fault-43)
+    :effect (ag1-basic-fault-44)
+  )
+
+  (:action ft1-escalate-45
+    :parameters ()
+    :precondition (ag1-basic-fault-44)
+    :effect (ag1-basic-fault-45)
+  )
+
+  (:action ft1-escalate-46
+    :parameters ()
+    :precondition (ag1-basic-fault-45)
+    :effect (ag1-basic-fault-46)
+  )
+
+  (:action ft1-escalate-47
+    :parameters ()
+    :precondition (ag1-basic-fault-46)
+    :effect (ag1-basic-fault-47)
+  )
+
+  (:action ft1-escalate-48
+    :parameters ()
+    :precondition (ag1-basic-fault-47)
+    :effect (ag1-basic-fault-48)
+  )
+
+  (:action ft1-escalate-49
+    :parameters ()
+    :precondition (ag1-basic-fault-48)
+    :effect (ag1-basic-fault-49)
+  )
+
+  (:action ft1-intermediate-action
+    :parameters ()
+    :precondition (ag1-basic-fault-49)
+    :effect (ft1-intermediate)
+  )
+
+  (:action ft1-top-fault-action
+    :parameters ()
+    :precondition (ft1-intermediate)
+    :effect (ft1-top-fault)
+  )
+
+  (:action et1-activate
+    :parameters ()
+    :precondition (ft1-top-fault)
+    :effect (and (et1-active) (et1-time-0))
+  )
+
+  (:action et1-b0-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-0) (et1-b0-yes-decision))
+    :effect (and (et1-time-1) (et1-b0-done))
+  )
+
+  (:action et1-b0-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-0))
+    :effect (and (et1-time-1) (et1-b0-done))
+  )
+
+  (:action et1-b1-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-1) (et1-b1-yes-decision))
+    :effect (and (et1-time-2) (et1-b1-done))
+  )
+
+  (:action et1-b1-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-1))
+    :effect (and (et1-time-2) (et1-b1-done))
+  )
+
+  (:action et1-b2-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-2) (et1-b2-yes-decision))
+    :effect (and (et1-time-3) (et1-b2-done))
+  )
+
+  (:action et1-b2-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-2))
+    :effect (and (et1-time-3) (et1-b2-done))
+  )
+
+  (:action et1-b3-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-3) (et1-b3-yes-decision))
+    :effect (and (et1-time-4) (et1-b3-done))
+  )
+
+  (:action et1-b3-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-3))
+    :effect (and (et1-time-4) (et1-b3-done))
+  )
+
+  (:action et1-b4-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-4) (et1-b4-yes-decision))
+    :effect (and (et1-time-5) (et1-b4-done))
+  )
+
+  (:action et1-b4-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-4))
+    :effect (and (et1-time-5) (et1-b4-done))
+  )
+
+  (:action et1-b5-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-5) (et1-b5-yes-decision))
+    :effect (and (et1-time-6) (et1-b5-done))
+  )
+
+  (:action et1-b5-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-5))
+    :effect (and (et1-time-6) (et1-b5-done))
+  )
+
+  (:action et1-b6-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-6) (et1-b6-yes-decision))
+    :effect (and (et1-time-7) (et1-b6-done))
+  )
+
+  (:action et1-b6-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-6))
+    :effect (and (et1-time-7) (et1-b6-done))
+  )
+
+  (:action et1-b7-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-7) (et1-b7-yes-decision))
+    :effect (and (et1-time-8) (et1-b7-done))
+  )
+
+  (:action et1-b7-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-7))
+    :effect (and (et1-time-8) (et1-b7-done))
+  )
+
+  (:action et1-b8-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-8) (et1-b8-yes-decision))
+    :effect (and (et1-time-9) (et1-b8-done))
+  )
+
+  (:action et1-b8-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-8))
+    :effect (and (et1-time-9) (et1-b8-done))
+  )
+
+  (:action et1-b9-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-9) (et1-b9-yes-decision))
+    :effect (and (et1-time-10) (et1-b9-done))
+  )
+
+  (:action et1-b9-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-9))
+    :effect (and (et1-time-10) (et1-b9-done))
+  )
+
+  (:action et1-b10-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-10) (et1-b10-yes-decision))
+    :effect (and (et1-time-11) (et1-b10-done))
+  )
+
+  (:action et1-b10-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-10))
+    :effect (and (et1-time-11) (et1-b10-done))
+  )
+
+  (:action et1-b11-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-11) (et1-b11-yes-decision))
+    :effect (and (et1-time-12) (et1-b11-done))
+  )
+
+  (:action et1-b11-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-11))
+    :effect (and (et1-time-12) (et1-b11-done))
+  )
+
+  (:action et1-b12-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-12) (et1-b12-yes-decision))
+    :effect (and (et1-time-13) (et1-b12-done))
+  )
+
+  (:action et1-b12-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-12))
+    :effect (and (et1-time-13) (et1-b12-done))
+  )
+
+  (:action et1-b13-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-13) (et1-b13-yes-decision))
+    :effect (and (et1-time-14) (et1-b13-done))
+  )
+
+  (:action et1-b13-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-13))
+    :effect (and (et1-time-14) (et1-b13-done))
+  )
+
+  (:action et1-b14-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-14) (et1-b14-yes-decision))
+    :effect (and (et1-time-15) (et1-b14-done))
+  )
+
+  (:action et1-b14-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-14))
+    :effect (and (et1-time-15) (et1-b14-done))
+  )
+
+  (:action et1-b15-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-15) (et1-b15-yes-decision))
+    :effect (and (et1-time-16) (et1-b15-done))
+  )
+
+  (:action et1-b15-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-15))
+    :effect (and (et1-time-16) (et1-b15-done))
+  )
+
+  (:action et1-b16-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-16) (et1-b16-yes-decision))
+    :effect (and (et1-time-17) (et1-b16-done))
+  )
+
+  (:action et1-b16-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-16))
+    :effect (and (et1-time-17) (et1-b16-done))
+  )
+
+  (:action et1-b17-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-17) (et1-b17-yes-decision))
+    :effect (and (et1-time-18) (et1-b17-done))
+  )
+
+  (:action et1-b17-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-17))
+    :effect (and (et1-time-18) (et1-b17-done))
+  )
+
+  (:action et1-b18-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-18) (et1-b18-yes-decision))
+    :effect (and (et1-time-19) (et1-b18-done))
+  )
+
+  (:action et1-b18-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-18))
+    :effect (and (et1-time-19) (et1-b18-done))
+  )
+
+  (:action et1-b19-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-19) (et1-b19-yes-decision))
+    :effect (and (et1-time-20) (et1-b19-done))
+  )
+
+  (:action et1-b19-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-19))
+    :effect (and (et1-time-20) (et1-b19-done))
+  )
+
+  (:action et1-b20-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-20) (et1-b20-yes-decision))
+    :effect (and (et1-time-21) (et1-b20-done))
+  )
+
+  (:action et1-b20-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-20))
+    :effect (and (et1-time-21) (et1-b20-done))
+  )
+
+  (:action et1-b21-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-21) (et1-b21-yes-decision))
+    :effect (and (et1-time-22) (et1-b21-done))
+  )
+
+  (:action et1-b21-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-21))
+    :effect (and (et1-time-22) (et1-b21-done))
+  )
+
+  (:action et1-b22-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-22) (et1-b22-yes-decision))
+    :effect (and (et1-time-23) (et1-b22-done))
+  )
+
+  (:action et1-b22-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-22))
+    :effect (and (et1-time-23) (et1-b22-done))
+  )
+
+  (:action et1-b23-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-23) (et1-b23-yes-decision))
+    :effect (and (et1-time-24) (et1-b23-done))
+  )
+
+  (:action et1-b23-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-23))
+    :effect (and (et1-time-24) (et1-b23-done))
+  )
+
+  (:action et1-b24-yes
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-24) (et1-b24-yes-decision))
+    :effect (and (et1-time-25) (et1-b24-done))
+  )
+
+  (:action et1-b24-no
+    :parameters ()
+    :precondition (and (et1-active) (et1-time-24))
+    :effect (and (et1-time-25) (et1-b24-done) (et1-ws-exposed))
+  )
+
+  (:action et1-finish
+    :parameters ()
+    :precondition (et1-time-25)
+    :effect (et1-done)
+  )
+
+  (:action ag2-scan
+    :parameters ()
+    :precondition (and (ag2-node-0-at) (ag2-node-0-compromised))
+    :effect (ag2-reached-0)
+  )
+
+  (:action ag2-hop-1
+    :parameters ()
+    :precondition (and (ag2-reached-0) (ag2-node-0-compromised) (ag2-node-0-at))
+    :effect (and (ag2-reached-1) (ag2-node-1-compromised) (ag2-node-1-at))
+  )
+
+  (:action ag2-hop-2
+    :parameters ()
+    :precondition (and (ag2-reached-1) (ag2-node-1-compromised) (ag2-node-1-at))
+    :effect (and (ag2-reached-2) (ag2-node-2-compromised) (ag2-node-2-at))
+  )
+
+  (:action ag2-hop-3
+    :parameters ()
+    :precondition (and (ag2-reached-2) (ag2-node-2-compromised) (ag2-node-2-at))
+    :effect (and (ag2-reached-3) (ag2-node-3-compromised) (ag2-node-3-at))
+  )
+
+  (:action ag2-hop-4
+    :parameters ()
+    :precondition (and (ag2-reached-3) (ag2-node-3-compromised) (ag2-node-3-at))
+    :effect (and (ag2-reached-4) (ag2-node-4-compromised) (ag2-node-4-at))
+  )
+
+  (:action ag2-hop-5
+    :parameters ()
+    :precondition (and (ag2-reached-4) (ag2-node-4-compromised) (ag2-node-4-at))
+    :effect (and (ag2-reached-5) (ag2-node-5-compromised) (ag2-node-5-at))
+  )
+
+  (:action ag2-hop-6
+    :parameters ()
+    :precondition (and (ag2-reached-5) (ag2-node-5-compromised) (ag2-node-5-at))
+    :effect (and (ag2-reached-6) (ag2-node-6-compromised) (ag2-node-6-at))
+  )
+
+  (:action ag2-hop-7
+    :parameters ()
+    :precondition (and (ag2-reached-6) (ag2-node-6-compromised) (ag2-node-6-at))
+    :effect (and (ag2-reached-7) (ag2-node-7-compromised) (ag2-node-7-at))
+  )
+
+  (:action ag2-hop-8
+    :parameters ()
+    :precondition (and (ag2-reached-7) (ag2-node-7-compromised) (ag2-node-7-at))
+    :effect (and (ag2-reached-8) (ag2-node-8-compromised) (ag2-node-8-at))
+  )
+
+  (:action ag2-hop-9
+    :parameters ()
+    :precondition (and (ag2-reached-8) (ag2-node-8-compromised) (ag2-node-8-at))
+    :effect (and (ag2-reached-9) (ag2-node-9-compromised) (ag2-node-9-at))
+  )
+
+  (:action ag2-hop-10
+    :parameters ()
+    :precondition (and (ag2-reached-9) (ag2-node-9-compromised) (ag2-node-9-at))
+    :effect (and (ag2-reached-10) (ag2-node-10-compromised) (ag2-node-10-at))
+  )
+
+  (:action ag2-hop-11
+    :parameters ()
+    :precondition (and (ag2-reached-10) (ag2-node-10-compromised) (ag2-node-10-at))
+    :effect (and (ag2-reached-11) (ag2-node-11-compromised) (ag2-node-11-at))
+  )
+
+  (:action ag2-hop-12
+    :parameters ()
+    :precondition (and (ag2-reached-11) (ag2-node-11-compromised) (ag2-node-11-at))
+    :effect (and (ag2-reached-12) (ag2-node-12-compromised) (ag2-node-12-at))
+  )
+
+  (:action ag2-hop-13
+    :parameters ()
+    :precondition (and (ag2-reached-12) (ag2-node-12-compromised) (ag2-node-12-at))
+    :effect (and (ag2-reached-13) (ag2-node-13-compromised) (ag2-node-13-at))
+  )
+
+  (:action ag2-hop-14
+    :parameters ()
+    :precondition (and (ag2-reached-13) (ag2-node-13-compromised) (ag2-node-13-at))
+    :effect (and (ag2-reached-14) (ag2-node-14-compromised) (ag2-node-14-at))
+  )
+
+  (:action ag2-hop-15
+    :parameters ()
+    :precondition (and (ag2-reached-14) (ag2-node-14-compromised) (ag2-node-14-at))
+    :effect (and (ag2-reached-15) (ag2-node-15-compromised) (ag2-node-15-at))
+  )
+
+  (:action ag2-hop-16
+    :parameters ()
+    :precondition (and (ag2-reached-15) (ag2-node-15-compromised) (ag2-node-15-at))
+    :effect (and (ag2-reached-16) (ag2-node-16-compromised) (ag2-node-16-at))
+  )
+
+  (:action ag2-hop-17
+    :parameters ()
+    :precondition (and (ag2-reached-16) (ag2-node-16-compromised) (ag2-node-16-at))
+    :effect (and (ag2-reached-17) (ag2-node-17-compromised) (ag2-node-17-at))
+  )
+
+  (:action ag2-hop-18
+    :parameters ()
+    :precondition (and (ag2-reached-17) (ag2-node-17-compromised) (ag2-node-17-at))
+    :effect (and (ag2-reached-18) (ag2-node-18-compromised) (ag2-node-18-at))
+  )
+
+  (:action ag2-hop-19
+    :parameters ()
+    :precondition (and (ag2-reached-18) (ag2-node-18-compromised) (ag2-node-18-at))
+    :effect (and (ag2-reached-19) (ag2-node-19-compromised) (ag2-node-19-at))
+  )
+
+  (:action ag2-hop-20
+    :parameters ()
+    :precondition (and (ag2-reached-19) (ag2-node-19-compromised) (ag2-node-19-at))
+    :effect (and (ag2-reached-20) (ag2-node-20-compromised) (ag2-node-20-at))
+  )
+
+  (:action ag2-hop-21
+    :parameters ()
+    :precondition (and (ag2-reached-20) (ag2-node-20-compromised) (ag2-node-20-at))
+    :effect (and (ag2-reached-21) (ag2-node-21-compromised) (ag2-node-21-at))
+  )
+
+  (:action ag2-hop-22
+    :parameters ()
+    :precondition (and (ag2-reached-21) (ag2-node-21-compromised) (ag2-node-21-at))
+    :effect (and (ag2-reached-22) (ag2-node-22-compromised) (ag2-node-22-at))
+  )
+
+  (:action ag2-hop-23
+    :parameters ()
+    :precondition (and (ag2-reached-22) (ag2-node-22-compromised) (ag2-node-22-at))
+    :effect (and (ag2-reached-23) (ag2-node-23-compromised) (ag2-node-23-at))
+  )
+
+  (:action ag2-hop-24
+    :parameters ()
+    :precondition (and (ag2-reached-23) (ag2-node-23-compromised) (ag2-node-23-at))
+    :effect (and (ag2-reached-24) (ag2-node-24-compromised) (ag2-node-24-at))
+  )
+
+  (:action ag2-hop-25
+    :parameters ()
+    :precondition (and (ag2-reached-24) (ag2-node-24-compromised) (ag2-node-24-at))
+    :effect (and (ag2-reached-25) (ag2-node-25-compromised) (ag2-node-25-at))
+  )
+
+  (:action ag2-hop-26
+    :parameters ()
+    :precondition (and (ag2-reached-25) (ag2-node-25-compromised) (ag2-node-25-at))
+    :effect (and (ag2-reached-26) (ag2-node-26-compromised) (ag2-node-26-at))
+  )
+
+  (:action ag2-hop-27
+    :parameters ()
+    :precondition (and (ag2-reached-26) (ag2-node-26-compromised) (ag2-node-26-at))
+    :effect (and (ag2-reached-27) (ag2-node-27-compromised) (ag2-node-27-at))
+  )
+
+  (:action ag2-hop-28
+    :parameters ()
+    :precondition (and (ag2-reached-27) (ag2-node-27-compromised) (ag2-node-27-at))
+    :effect (and (ag2-reached-28) (ag2-node-28-compromised) (ag2-node-28-at))
+  )
+
+  (:action ag2-hop-29
+    :parameters ()
+    :precondition (and (ag2-reached-28) (ag2-node-28-compromised) (ag2-node-28-at))
+    :effect (and (ag2-reached-29) (ag2-node-29-compromised) (ag2-node-29-at))
+  )
+
+  (:action ag2-hop-30
+    :parameters ()
+    :precondition (and (ag2-reached-29) (ag2-node-29-compromised) (ag2-node-29-at))
+    :effect (and (ag2-reached-30) (ag2-node-30-compromised) (ag2-node-30-at))
+  )
+
+  (:action ag2-hop-31
+    :parameters ()
+    :precondition (and (ag2-reached-30) (ag2-node-30-compromised) (ag2-node-30-at))
+    :effect (and (ag2-reached-31) (ag2-node-31-compromised) (ag2-node-31-at))
+  )
+
+  (:action ag2-hop-32
+    :parameters ()
+    :precondition (and (ag2-reached-31) (ag2-node-31-compromised) (ag2-node-31-at))
+    :effect (and (ag2-reached-32) (ag2-node-32-compromised) (ag2-node-32-at))
+  )
+
+  (:action ag2-hop-33
+    :parameters ()
+    :precondition (and (ag2-reached-32) (ag2-node-32-compromised) (ag2-node-32-at))
+    :effect (and (ag2-reached-33) (ag2-node-33-compromised) (ag2-node-33-at))
+  )
+
+  (:action ag2-hop-34
+    :parameters ()
+    :precondition (and (ag2-reached-33) (ag2-node-33-compromised) (ag2-node-33-at))
+    :effect (and (ag2-reached-34) (ag2-node-34-compromised) (ag2-node-34-at))
+  )
+
+  (:action ag2-hop-35
+    :parameters ()
+    :precondition (and (ag2-reached-34) (ag2-node-34-compromised) (ag2-node-34-at))
+    :effect (and (ag2-reached-35) (ag2-node-35-compromised) (ag2-node-35-at))
+  )
+
+  (:action ag2-hop-36
+    :parameters ()
+    :precondition (and (ag2-reached-35) (ag2-node-35-compromised) (ag2-node-35-at))
+    :effect (and (ag2-reached-36) (ag2-node-36-compromised) (ag2-node-36-at))
+  )
+
+  (:action ag2-hop-37
+    :parameters ()
+    :precondition (and (ag2-reached-36) (ag2-node-36-compromised) (ag2-node-36-at))
+    :effect (and (ag2-reached-37) (ag2-node-37-compromised) (ag2-node-37-at))
+  )
+
+  (:action ag2-hop-38
+    :parameters ()
+    :precondition (and (ag2-reached-37) (ag2-node-37-compromised) (ag2-node-37-at))
+    :effect (and (ag2-reached-38) (ag2-node-38-compromised) (ag2-node-38-at))
+  )
+
+  (:action ag2-hop-39
+    :parameters ()
+    :precondition (and (ag2-reached-38) (ag2-node-38-compromised) (ag2-node-38-at))
+    :effect (and (ag2-reached-39) (ag2-node-39-compromised) (ag2-node-39-at))
+  )
+
+  (:action ag2-hop-40
+    :parameters ()
+    :precondition (and (ag2-reached-39) (ag2-node-39-compromised) (ag2-node-39-at))
+    :effect (and (ag2-reached-40) (ag2-node-40-compromised) (ag2-node-40-at))
+  )
+
+  (:action ag2-hop-41
+    :parameters ()
+    :precondition (and (ag2-reached-40) (ag2-node-40-compromised) (ag2-node-40-at))
+    :effect (and (ag2-reached-41) (ag2-node-41-compromised) (ag2-node-41-at))
+  )
+
+  (:action ag2-hop-42
+    :parameters ()
+    :precondition (and (ag2-reached-41) (ag2-node-41-compromised) (ag2-node-41-at))
+    :effect (and (ag2-reached-42) (ag2-node-42-compromised) (ag2-node-42-at))
+  )
+
+  (:action ag2-hop-43
+    :parameters ()
+    :precondition (and (ag2-reached-42) (ag2-node-42-compromised) (ag2-node-42-at))
+    :effect (and (ag2-reached-43) (ag2-node-43-compromised) (ag2-node-43-at))
+  )
+
+  (:action ag2-hop-44
+    :parameters ()
+    :precondition (and (ag2-reached-43) (ag2-node-43-compromised) (ag2-node-43-at))
+    :effect (and (ag2-reached-44) (ag2-node-44-compromised) (ag2-node-44-at))
+  )
+
+  (:action ag2-hop-45
+    :parameters ()
+    :precondition (and (ag2-reached-44) (ag2-node-44-compromised) (ag2-node-44-at))
+    :effect (and (ag2-reached-45) (ag2-node-45-compromised) (ag2-node-45-at))
+  )
+
+  (:action ag2-hop-46
+    :parameters ()
+    :precondition (and (ag2-reached-45) (ag2-node-45-compromised) (ag2-node-45-at))
+    :effect (and (ag2-reached-46) (ag2-node-46-compromised) (ag2-node-46-at))
+  )
+
+  (:action ag2-hop-47
+    :parameters ()
+    :precondition (and (ag2-reached-46) (ag2-node-46-compromised) (ag2-node-46-at))
+    :effect (and (ag2-reached-47) (ag2-node-47-compromised) (ag2-node-47-at))
+  )
+
+  (:action ag2-hop-48
+    :parameters ()
+    :precondition (and (ag2-reached-47) (ag2-node-47-compromised) (ag2-node-47-at))
+    :effect (and (ag2-reached-48) (ag2-node-48-compromised) (ag2-node-48-at))
+  )
+
+  (:action ag2-hop-49
+    :parameters ()
+    :precondition (and (ag2-reached-48) (ag2-node-48-compromised) (ag2-node-48-at))
+    :effect (and (ag2-reached-49) (ag2-node-49-compromised) (ag2-node-49-at))
+  )
+
+  (:action ag2-exploit
+    :parameters ()
+    :precondition (and (ag2-reached-49) (ag2-node-49-at))
+    :effect (ag2-basic-fault-0)
+  )
+
+  (:action ft2-escalate-1
+    :parameters ()
+    :precondition (ag2-basic-fault-0)
+    :effect (ag2-basic-fault-1)
+  )
+
+  (:action ft2-escalate-2
+    :parameters ()
+    :precondition (ag2-basic-fault-1)
+    :effect (ag2-basic-fault-2)
+  )
+
+  (:action ft2-escalate-3
+    :parameters ()
+    :precondition (ag2-basic-fault-2)
+    :effect (ag2-basic-fault-3)
+  )
+
+  (:action ft2-escalate-4
+    :parameters ()
+    :precondition (ag2-basic-fault-3)
+    :effect (ag2-basic-fault-4)
+  )
+
+  (:action ft2-escalate-5
+    :parameters ()
+    :precondition (ag2-basic-fault-4)
+    :effect (ag2-basic-fault-5)
+  )
+
+  (:action ft2-escalate-6
+    :parameters ()
+    :precondition (ag2-basic-fault-5)
+    :effect (ag2-basic-fault-6)
+  )
+
+  (:action ft2-escalate-7
+    :parameters ()
+    :precondition (ag2-basic-fault-6)
+    :effect (ag2-basic-fault-7)
+  )
+
+  (:action ft2-escalate-8
+    :parameters ()
+    :precondition (ag2-basic-fault-7)
+    :effect (ag2-basic-fault-8)
+  )
+
+  (:action ft2-escalate-9
+    :parameters ()
+    :precondition (ag2-basic-fault-8)
+    :effect (ag2-basic-fault-9)
+  )
+
+  (:action ft2-escalate-10
+    :parameters ()
+    :precondition (ag2-basic-fault-9)
+    :effect (ag2-basic-fault-10)
+  )
+
+  (:action ft2-escalate-11
+    :parameters ()
+    :precondition (ag2-basic-fault-10)
+    :effect (ag2-basic-fault-11)
+  )
+
+  (:action ft2-escalate-12
+    :parameters ()
+    :precondition (ag2-basic-fault-11)
+    :effect (ag2-basic-fault-12)
+  )
+
+  (:action ft2-escalate-13
+    :parameters ()
+    :precondition (ag2-basic-fault-12)
+    :effect (ag2-basic-fault-13)
+  )
+
+  (:action ft2-escalate-14
+    :parameters ()
+    :precondition (ag2-basic-fault-13)
+    :effect (ag2-basic-fault-14)
+  )
+
+  (:action ft2-escalate-15
+    :parameters ()
+    :precondition (ag2-basic-fault-14)
+    :effect (ag2-basic-fault-15)
+  )
+
+  (:action ft2-escalate-16
+    :parameters ()
+    :precondition (ag2-basic-fault-15)
+    :effect (ag2-basic-fault-16)
+  )
+
+  (:action ft2-escalate-17
+    :parameters ()
+    :precondition (ag2-basic-fault-16)
+    :effect (ag2-basic-fault-17)
+  )
+
+  (:action ft2-escalate-18
+    :parameters ()
+    :precondition (ag2-basic-fault-17)
+    :effect (ag2-basic-fault-18)
+  )
+
+  (:action ft2-escalate-19
+    :parameters ()
+    :precondition (ag2-basic-fault-18)
+    :effect (ag2-basic-fault-19)
+  )
+
+  (:action ft2-escalate-20
+    :parameters ()
+    :precondition (ag2-basic-fault-19)
+    :effect (ag2-basic-fault-20)
+  )
+
+  (:action ft2-escalate-21
+    :parameters ()
+    :precondition (ag2-basic-fault-20)
+    :effect (ag2-basic-fault-21)
+  )
+
+  (:action ft2-escalate-22
+    :parameters ()
+    :precondition (ag2-basic-fault-21)
+    :effect (ag2-basic-fault-22)
+  )
+
+  (:action ft2-escalate-23
+    :parameters ()
+    :precondition (ag2-basic-fault-22)
+    :effect (ag2-basic-fault-23)
+  )
+
+  (:action ft2-escalate-24
+    :parameters ()
+    :precondition (ag2-basic-fault-23)
+    :effect (ag2-basic-fault-24)
+  )
+
+  (:action ft2-escalate-25
+    :parameters ()
+    :precondition (ag2-basic-fault-24)
+    :effect (ag2-basic-fault-25)
+  )
+
+  (:action ft2-escalate-26
+    :parameters ()
+    :precondition (ag2-basic-fault-25)
+    :effect (ag2-basic-fault-26)
+  )
+
+  (:action ft2-escalate-27
+    :parameters ()
+    :precondition (ag2-basic-fault-26)
+    :effect (ag2-basic-fault-27)
+  )
+
+  (:action ft2-escalate-28
+    :parameters ()
+    :precondition (ag2-basic-fault-27)
+    :effect (ag2-basic-fault-28)
+  )
+
+  (:action ft2-escalate-29
+    :parameters ()
+    :precondition (ag2-basic-fault-28)
+    :effect (ag2-basic-fault-29)
+  )
+
+  (:action ft2-escalate-30
+    :parameters ()
+    :precondition (ag2-basic-fault-29)
+    :effect (ag2-basic-fault-30)
+  )
+
+  (:action ft2-escalate-31
+    :parameters ()
+    :precondition (ag2-basic-fault-30)
+    :effect (ag2-basic-fault-31)
+  )
+
+  (:action ft2-escalate-32
+    :parameters ()
+    :precondition (ag2-basic-fault-31)
+    :effect (ag2-basic-fault-32)
+  )
+
+  (:action ft2-escalate-33
+    :parameters ()
+    :precondition (ag2-basic-fault-32)
+    :effect (ag2-basic-fault-33)
+  )
+
+  (:action ft2-escalate-34
+    :parameters ()
+    :precondition (ag2-basic-fault-33)
+    :effect (ag2-basic-fault-34)
+  )
+
+  (:action ft2-escalate-35
+    :parameters ()
+    :precondition (ag2-basic-fault-34)
+    :effect (ag2-basic-fault-35)
+  )
+
+  (:action ft2-escalate-36
+    :parameters ()
+    :precondition (ag2-basic-fault-35)
+    :effect (ag2-basic-fault-36)
+  )
+
+  (:action ft2-escalate-37
+    :parameters ()
+    :precondition (ag2-basic-fault-36)
+    :effect (ag2-basic-fault-37)
+  )
+
+  (:action ft2-escalate-38
+    :parameters ()
+    :precondition (ag2-basic-fault-37)
+    :effect (ag2-basic-fault-38)
+  )
+
+  (:action ft2-escalate-39
+    :parameters ()
+    :precondition (ag2-basic-fault-38)
+    :effect (ag2-basic-fault-39)
+  )
+
+  (:action ft2-escalate-40
+    :parameters ()
+    :precondition (ag2-basic-fault-39)
+    :effect (ag2-basic-fault-40)
+  )
+
+  (:action ft2-escalate-41
+    :parameters ()
+    :precondition (ag2-basic-fault-40)
+    :effect (ag2-basic-fault-41)
+  )
+
+  (:action ft2-escalate-42
+    :parameters ()
+    :precondition (ag2-basic-fault-41)
+    :effect (ag2-basic-fault-42)
+  )
+
+  (:action ft2-escalate-43
+    :parameters ()
+    :precondition (ag2-basic-fault-42)
+    :effect (ag2-basic-fault-43)
+  )
+
+  (:action ft2-escalate-44
+    :parameters ()
+    :precondition (ag2-basic-fault-43)
+    :effect (ag2-basic-fault-44)
+  )
+
+  (:action ft2-escalate-45
+    :parameters ()
+    :precondition (ag2-basic-fault-44)
+    :effect (ag2-basic-fault-45)
+  )
+
+  (:action ft2-escalate-46
+    :parameters ()
+    :precondition (ag2-basic-fault-45)
+    :effect (ag2-basic-fault-46)
+  )
+
+  (:action ft2-escalate-47
+    :parameters ()
+    :precondition (ag2-basic-fault-46)
+    :effect (ag2-basic-fault-47)
+  )
+
+  (:action ft2-escalate-48
+    :parameters ()
+    :precondition (ag2-basic-fault-47)
+    :effect (ag2-basic-fault-48)
+  )
+
+  (:action ft2-escalate-49
+    :parameters ()
+    :precondition (ag2-basic-fault-48)
+    :effect (ag2-basic-fault-49)
+  )
+
+  (:action ft2-intermediate-action
+    :parameters ()
+    :precondition (ag2-basic-fault-49)
+    :effect (ft2-intermediate)
+  )
+
+  (:action ft2-top-fault-action
+    :parameters ()
+    :precondition (ft2-intermediate)
+    :effect (ft2-top-fault)
+  )
+
+  (:action et2-activate
+    :parameters ()
+    :precondition (ft2-top-fault)
+    :effect (and (et2-active) (et2-time-0))
+  )
+
+  (:action et2-b0-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-0) (et2-b0-yes-decision))
+    :effect (and (et2-time-1) (et2-b0-done))
+  )
+
+  (:action et2-b0-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-0))
+    :effect (and (et2-time-1) (et2-b0-done))
+  )
+
+  (:action et2-b1-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-1) (et2-b1-yes-decision))
+    :effect (and (et2-time-2) (et2-b1-done))
+  )
+
+  (:action et2-b1-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-1))
+    :effect (and (et2-time-2) (et2-b1-done))
+  )
+
+  (:action et2-b2-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-2) (et2-b2-yes-decision))
+    :effect (and (et2-time-3) (et2-b2-done))
+  )
+
+  (:action et2-b2-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-2))
+    :effect (and (et2-time-3) (et2-b2-done))
+  )
+
+  (:action et2-b3-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-3) (et2-b3-yes-decision))
+    :effect (and (et2-time-4) (et2-b3-done))
+  )
+
+  (:action et2-b3-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-3))
+    :effect (and (et2-time-4) (et2-b3-done))
+  )
+
+  (:action et2-b4-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-4) (et2-b4-yes-decision))
+    :effect (and (et2-time-5) (et2-b4-done))
+  )
+
+  (:action et2-b4-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-4))
+    :effect (and (et2-time-5) (et2-b4-done))
+  )
+
+  (:action et2-b5-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-5) (et2-b5-yes-decision))
+    :effect (and (et2-time-6) (et2-b5-done))
+  )
+
+  (:action et2-b5-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-5))
+    :effect (and (et2-time-6) (et2-b5-done))
+  )
+
+  (:action et2-b6-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-6) (et2-b6-yes-decision))
+    :effect (and (et2-time-7) (et2-b6-done))
+  )
+
+  (:action et2-b6-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-6))
+    :effect (and (et2-time-7) (et2-b6-done))
+  )
+
+  (:action et2-b7-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-7) (et2-b7-yes-decision))
+    :effect (and (et2-time-8) (et2-b7-done))
+  )
+
+  (:action et2-b7-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-7))
+    :effect (and (et2-time-8) (et2-b7-done))
+  )
+
+  (:action et2-b8-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-8) (et2-b8-yes-decision))
+    :effect (and (et2-time-9) (et2-b8-done))
+  )
+
+  (:action et2-b8-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-8))
+    :effect (and (et2-time-9) (et2-b8-done))
+  )
+
+  (:action et2-b9-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-9) (et2-b9-yes-decision))
+    :effect (and (et2-time-10) (et2-b9-done))
+  )
+
+  (:action et2-b9-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-9))
+    :effect (and (et2-time-10) (et2-b9-done))
+  )
+
+  (:action et2-b10-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-10) (et2-b10-yes-decision))
+    :effect (and (et2-time-11) (et2-b10-done))
+  )
+
+  (:action et2-b10-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-10))
+    :effect (and (et2-time-11) (et2-b10-done))
+  )
+
+  (:action et2-b11-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-11) (et2-b11-yes-decision))
+    :effect (and (et2-time-12) (et2-b11-done))
+  )
+
+  (:action et2-b11-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-11))
+    :effect (and (et2-time-12) (et2-b11-done))
+  )
+
+  (:action et2-b12-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-12) (et2-b12-yes-decision))
+    :effect (and (et2-time-13) (et2-b12-done))
+  )
+
+  (:action et2-b12-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-12))
+    :effect (and (et2-time-13) (et2-b12-done))
+  )
+
+  (:action et2-b13-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-13) (et2-b13-yes-decision))
+    :effect (and (et2-time-14) (et2-b13-done))
+  )
+
+  (:action et2-b13-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-13))
+    :effect (and (et2-time-14) (et2-b13-done))
+  )
+
+  (:action et2-b14-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-14) (et2-b14-yes-decision))
+    :effect (and (et2-time-15) (et2-b14-done))
+  )
+
+  (:action et2-b14-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-14))
+    :effect (and (et2-time-15) (et2-b14-done))
+  )
+
+  (:action et2-b15-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-15) (et2-b15-yes-decision))
+    :effect (and (et2-time-16) (et2-b15-done))
+  )
+
+  (:action et2-b15-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-15))
+    :effect (and (et2-time-16) (et2-b15-done))
+  )
+
+  (:action et2-b16-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-16) (et2-b16-yes-decision))
+    :effect (and (et2-time-17) (et2-b16-done))
+  )
+
+  (:action et2-b16-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-16))
+    :effect (and (et2-time-17) (et2-b16-done))
+  )
+
+  (:action et2-b17-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-17) (et2-b17-yes-decision))
+    :effect (and (et2-time-18) (et2-b17-done))
+  )
+
+  (:action et2-b17-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-17))
+    :effect (and (et2-time-18) (et2-b17-done))
+  )
+
+  (:action et2-b18-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-18) (et2-b18-yes-decision))
+    :effect (and (et2-time-19) (et2-b18-done))
+  )
+
+  (:action et2-b18-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-18))
+    :effect (and (et2-time-19) (et2-b18-done))
+  )
+
+  (:action et2-b19-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-19) (et2-b19-yes-decision))
+    :effect (and (et2-time-20) (et2-b19-done))
+  )
+
+  (:action et2-b19-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-19))
+    :effect (and (et2-time-20) (et2-b19-done))
+  )
+
+  (:action et2-b20-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-20) (et2-b20-yes-decision))
+    :effect (and (et2-time-21) (et2-b20-done))
+  )
+
+  (:action et2-b20-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-20))
+    :effect (and (et2-time-21) (et2-b20-done))
+  )
+
+  (:action et2-b21-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-21) (et2-b21-yes-decision))
+    :effect (and (et2-time-22) (et2-b21-done))
+  )
+
+  (:action et2-b21-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-21))
+    :effect (and (et2-time-22) (et2-b21-done))
+  )
+
+  (:action et2-b22-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-22) (et2-b22-yes-decision))
+    :effect (and (et2-time-23) (et2-b22-done))
+  )
+
+  (:action et2-b22-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-22))
+    :effect (and (et2-time-23) (et2-b22-done))
+  )
+
+  (:action et2-b23-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-23) (et2-b23-yes-decision))
+    :effect (and (et2-time-24) (et2-b23-done))
+  )
+
+  (:action et2-b23-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-23))
+    :effect (and (et2-time-24) (et2-b23-done))
+  )
+
+  (:action et2-b24-yes
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-24) (et2-b24-yes-decision))
+    :effect (and (et2-time-25) (et2-b24-done))
+  )
+
+  (:action et2-b24-no
+    :parameters ()
+    :precondition (and (et2-active) (et2-time-24))
+    :effect (and (et2-time-25) (et2-b24-done) (et2-ws-exposed))
+  )
+
+  (:action et2-finish
+    :parameters ()
+    :precondition (et2-time-25)
+    :effect (et2-done)
+  )
+
+  (:action ag0-to-ag1-bridge
+    :parameters ()
+    :precondition (and (et0-ws-exposed) (et0-done))
+    :effect (and (ag1-node-0-compromised) (ag1-node-0-at))
+  )
+
+  (:action ag1-to-ag2-bridge
+    :parameters ()
+    :precondition (and (et1-ws-exposed) (et1-done))
+    :effect (and (ag2-node-0-compromised) (ag2-node-0-at))
+  )
+
+  (:action final-bridge
+    :parameters ()
+    :precondition (and (et2-ws-exposed) (et2-done))
+    :effect (final-secondary-fault)
+  )
+
+  (:action final-rupture
+    :parameters ()
+    :precondition (final-secondary-fault)
+    :effect (reactor-ruptures)
+  )
+
+)

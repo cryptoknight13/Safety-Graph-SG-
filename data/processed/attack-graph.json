@@ -1,0 +1,360 @@
+{
+  "metadata": {
+    "source_documents": [
+      "reports/network_report.docx",
+      "reports/cti_report.docx",
+      "reports/pentest_report.docx"
+    ],
+    "generated_by": "attack_graph_parser.py"
+  },
+  "nodes": [
+    {
+      "ip": "192.168.90.114",
+      "pddl_id": "192-dot-168-dot-90-dot-114",
+      "role": "attacker",
+      "zone": "IT",
+      "hostname": "Attacker Endpoint / External",
+      "services": [
+        "nmap",
+        "Metasploit",
+        "Hydra",
+        "Wireshark"
+      ],
+      "initial_propositions": [
+        "has-compromised",
+        "at-node",
+        "attacker-scan-ip-and-port"
+      ]
+    },
+    {
+      "ip": "192.168.90.5",
+      "pddl_id": "192-dot-168-dot-90-dot-5",
+      "role": "plc",
+      "zone": "IT",
+      "hostname": "HMI \u2014 ScadaBR",
+      "services": [
+        "HTTP:8080 (ScadaBR)",
+        "SSH:22"
+      ],
+      "initial_propositions": []
+    },
+    {
+      "ip": "192.168.95.10",
+      "pddl_id": "192-dot-168-dot-95-dot-10",
+      "role": "firewall",
+      "zone": "OT",
+      "hostname": "TE Process Simulation",
+      "services": [
+        "Unity Web Backend",
+        "Internal API"
+      ],
+      "initial_propositions": []
+    },
+    {
+      "ip": "192.168.95.2",
+      "pddl_id": "192-dot-168-dot-95-dot-2",
+      "role": "plc",
+      "zone": "OT",
+      "hostname": "PLC \u2014 OpenPLC Runtime",
+      "services": [
+        "Modbus/TCP:502",
+        "HTTP:8080"
+      ],
+      "initial_propositions": []
+    },
+    {
+      "ip": "192.168.95.5",
+      "pddl_id": "192-dot-168-dot-95-dot-5",
+      "role": "workstation",
+      "zone": "OT",
+      "hostname": "Engineering Workstation",
+      "services": [
+        "OpenPLC Editor HTTP:8080",
+        "SSH:22"
+      ],
+      "initial_propositions": []
+    }
+  ],
+  "connectivity": [
+    {
+      "source": "192.168.90.114",
+      "destination": "192.168.90.5",
+      "source_pddl": "192-dot-168-dot-90-dot-114",
+      "dest_pddl": "192-dot-168-dot-90-dot-5"
+    },
+    {
+      "source": "192.168.90.5",
+      "destination": "192.168.95.2",
+      "source_pddl": "192-dot-168-dot-90-dot-5",
+      "dest_pddl": "192-dot-168-dot-95-dot-2"
+    },
+    {
+      "source": "192.168.95.2",
+      "destination": "192.168.95.5",
+      "source_pddl": "192-dot-168-dot-95-dot-2",
+      "dest_pddl": "192-dot-168-dot-95-dot-5"
+    },
+    {
+      "source": "192.168.90.114",
+      "destination": "192.168.95.2",
+      "source_pddl": "192-dot-168-dot-90-dot-114",
+      "dest_pddl": "192-dot-168-dot-95-dot-2"
+    },
+    {
+      "source": "192.168.90.114",
+      "destination": "192.168.95.5",
+      "source_pddl": "192-dot-168-dot-90-dot-114",
+      "dest_pddl": "192-dot-168-dot-95-dot-5"
+    }
+  ],
+  "attacker_start": "192-dot-168-dot-90-dot-114",
+  "attack_steps": [
+    {
+      "name": "scan-network-and-discover-hmi",
+      "severity": "HIGH",
+      "finding_id": "",
+      "preconditions": [
+        "has-compromised",
+        "attacker-scan-ip-and-port"
+      ],
+      "postconditions": [
+        "attacker-discover-HMI",
+        "attacker-perform-arp-spoofing"
+      ],
+      "cve_references": [],
+      "validated_in_pentest": true
+    },
+    {
+      "name": "discover-plc-via-arp-spoofing",
+      "severity": "HIGH",
+      "finding_id": "PT-HIGH-02",
+      "preconditions": [
+        "attacker-discover-HMI",
+        "attacker-perform-arp-spoofing"
+      ],
+      "postconditions": [
+        "attacker-discover-PLC",
+        "attacker-created-router-to-bypass-firewall"
+      ],
+      "cve_references": [],
+      "validated_in_pentest": true
+    },
+    {
+      "name": "connect-to-plc-bypassing-firewall",
+      "severity": "HIGH",
+      "finding_id": "",
+      "preconditions": [
+        "attacker-discover-PLC",
+        "attacker-created-router-to-bypass-firewall"
+      ],
+      "postconditions": [
+        "attacker-connected-PLC",
+        "attacker-analyse-network-trafiic-to-find-COIL-number",
+        "attacker-exploit-buffer-overflow-for-modbus-injection"
+      ],
+      "cve_references": [],
+      "validated_in_pentest": true
+    },
+    {
+      "name": "exploit-buffer-overflow-vulnerability-to-reset-pressure-sensor",
+      "severity": "HIGH",
+      "finding_id": "",
+      "preconditions": [
+        "attacker-connected-PLC",
+        "attacker-analyse-network-trafiic-to-find-COIL-number",
+        "attacker-exploit-buffer-overflow-for-modbus-injection"
+      ],
+      "postconditions": [
+        "Pressure-Sensor-Failure"
+      ],
+      "cve_references": [
+        "CVE-2021-31886"
+      ],
+      "validated_in_pentest": true
+    },
+    {
+      "name": "discover-engineering-workstation",
+      "severity": "HIGH",
+      "finding_id": "",
+      "preconditions": [
+        "Pressure-Sensor-Failure",
+        "b3-plc-checked"
+      ],
+      "postconditions": [
+        "attacker-discover-WorkStation",
+        "attacker-gain-remote-access"
+      ],
+      "cve_references": [],
+      "validated_in_pentest": false
+    },
+    {
+      "name": "gain-access-to-workstation",
+      "severity": "HIGH",
+      "finding_id": "",
+      "preconditions": [
+        "attacker-discover-WorkStation",
+        "attacker-gain-remote-access"
+      ],
+      "postconditions": [
+        "has-compromised",
+        "attacker-uploads-maliciosu-plc-scripts"
+      ],
+      "cve_references": [],
+      "validated_in_pentest": false
+    },
+    {
+      "name": "upload-malicious-plc-pressure-setpoint",
+      "severity": "CRITICAL",
+      "finding_id": "PT-CRIT-02",
+      "preconditions": [
+        "has-compromised",
+        "attacker-uploads-maliciosu-plc-scripts"
+      ],
+      "postconditions": [
+        "Pressure-Set-Point-Wrong",
+        "t3-triggered-attacks-complete"
+      ],
+      "cve_references": [
+        "CVE-2019-13555"
+      ],
+      "validated_in_pentest": true
+    }
+  ],
+  "cve_intelligence": [
+    {
+      "cve_id": "CVE-2024-1709",
+      "component": "ScreenConnect / ConnectWise",
+      "cvss": "10.0",
+      "description": "Authentication bypass allowing unauthenticated access to web management. Applicable if remote access tooling deployed on HMI."
+    },
+    {
+      "cve_id": "CVE-2025-29966",
+      "component": "Windows RDP (MSTSC)",
+      "cvss": "9.8",
+      "description": "Heap-based buffer overflow in Remote Desktop Services. Exploitable pre-auth. Monitor workstation RDP exposure."
+    },
+    {
+      "cve_id": "CVE-2021-31886",
+      "component": "OpenPLC Runtime / Modbus",
+      "cvss": "9.1",
+      "description": "Buffer overflow in Modbus request processing in OpenPLC Runtime \u2264 v3. Allows arbitrary code execution. Directly applicable to PLC at 192.168.95.2."
+    },
+    {
+      "cve_id": "CVE-2019-13555",
+      "component": "ScadaBR 1.0",
+      "cvss": "7.5",
+      "description": "Reflected XSS in ScadaBR login page allows session token theft. Confirmed applicable to 192.168.90.5:8080."
+    },
+    {
+      "cve_id": "CVE-2022-22966",
+      "component": "pfSense < 2.6.0",
+      "cvss": "7.2",
+      "description": "Command injection via authenticated pfSense package manager. Applicable if attacker obtains firewall admin credentials."
+    }
+  ],
+  "ttp_mapping": [
+    {
+      "technique_id": "T0819",
+      "tactic": "Initial Access",
+      "technique_name": "Exploit Public-Facing Application",
+      "instantiation": "ScadaBR HMI web interface (CVE-2019-13555 XSS, credential brute-force)"
+    },
+    {
+      "technique_id": "T0866",
+      "tactic": "Initial Access",
+      "technique_name": "Exploitation of Remote Services",
+      "instantiation": "SSH brute-force against HMI (192.168.90.5:22) using Hydra"
+    },
+    {
+      "technique_id": "T0842",
+      "tactic": "Discovery",
+      "technique_name": "Network Sniffing",
+      "instantiation": "ARP spoofing + Wireshark on IT subnet; Modbus traffic capture"
+    },
+    {
+      "technique_id": "T0840",
+      "tactic": "Discovery",
+      "technique_name": "Network Connection Enumeration",
+      "instantiation": "Nmap scan of 192.168.90.0/24 and 192.168.95.0/24"
+    },
+    {
+      "technique_id": "T0812",
+      "tactic": "Lateral Movement",
+      "technique_name": "Default Credentials",
+      "instantiation": "ScadaBR and OpenPLC default/weak credential exploitation"
+    },
+    {
+      "technique_id": "T0858",
+      "tactic": "Execution",
+      "technique_name": "Change Operating Mode",
+      "instantiation": "Modbus write to PLC coils (pressure sensor register manipulation)"
+    },
+    {
+      "technique_id": "T0843",
+      "tactic": "Execution",
+      "technique_name": "Program Upload",
+      "instantiation": "Upload of malicious Structured Text (.st) program to OpenPLC Editor"
+    },
+    {
+      "technique_id": "T0836",
+      "tactic": "Impact",
+      "technique_name": "Modify Parameter",
+      "instantiation": "Alter reactor pressure setpoint via PLC logic modification"
+    },
+    {
+      "technique_id": "T0855",
+      "tactic": "Impact",
+      "technique_name": "Unauthorized Command Message",
+      "instantiation": "Direct Modbus write to PLC coil address 40 to manipulate process values"
+    }
+  ],
+  "attack_sequence_intelligence": [
+    {
+      "step": "Step 1",
+      "actor": "Attacker (192.168.90.114)",
+      "description": "Subnet scan to discover HMI (192.168.90.5). Technique: T0840 Network Connection Enumeration.",
+      "techniques": [
+        "T0840"
+      ]
+    },
+    {
+      "step": "Step 2",
+      "actor": "Attacker \u2192 HMI (90.5)",
+      "description": "ARP spoofing on IT subnet; observe Modbus traffic from HMI to gateway. Identify PLC IP (192.168.95.2) and Modbus coil addresses. Technique: T0842 Network Sniffing.",
+      "techniques": [
+        "T0842"
+      ]
+    },
+    {
+      "step": "Step 3",
+      "actor": "Attacker \u2192 HMI (90.5)",
+      "description": "Brute-force SSH credentials on HMI via Hydra. Gain shell access. Enumerate firewall gateway (192.168.95.100). Technique: T0866.",
+      "techniques": [
+        "T0866"
+      ]
+    },
+    {
+      "step": "Step 4",
+      "actor": "Attacker \u2192 PLC (95.2)",
+      "description": "Add static route: 192.168.95.0/24 via 192.168.90.100. Achieve direct TCP/502 access to PLC, bypassing firewall intent.",
+      "techniques": []
+    },
+    {
+      "step": "Step 5",
+      "actor": "Attacker \u2192 PLC (95.2)",
+      "description": "Execute Metasploit scanner/scada/modbusclient to write coil address 40. Exploit CVE-2021-31886. Outcome: Pressure sensor manipulated; reactor pressure decrease triggered. Technique: T0855, T0836.",
+      "techniques": [
+        "T0855",
+        "T0836"
+      ]
+    },
+    {
+      "step": "Step 6",
+      "actor": "Attacker \u2192 WorkStation (95.5)",
+      "description": "[Post-event-tree exposure] Engineering workstation becomes operationally relevant during safety check. Attacker discovers 192.168.95.5, accesses OpenPLC Editor (port 8080), uploads malicious .st program. Technique: T0843.",
+      "techniques": [
+        "T0843"
+      ]
+    }
+  ]
+}

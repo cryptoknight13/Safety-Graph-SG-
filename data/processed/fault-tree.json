@@ -1,0 +1,942 @@
+{
+  "metadata": {
+    "source_documents": [
+      "data/raw/REX-SHT-DWN_Fault_Tree_Diagram__ICS-FT_.xlsx",
+      "data/raw/REX-RUP_Fault_Tree_Diagram__ICS-FT_.xlsx"
+    ],
+    "generated_by": "fault_tree_parser.py",
+    "description": "Unified fault tree for the ICS OT environment. Covers two fault trees: REX-SHT-DWN (Reactor Shutdown) and REX-RUP (Reactor Rupture). Nodes include basic events, OR/AND gates, and their PDDL predicate mappings.",
+    "total_nodes": 32,
+    "basic_events": 19,
+    "gate_nodes": 13,
+    "root_nodes": [
+      "REX-SHT-DWN",
+      "REX-RUP"
+    ]
+  },
+  "nodes": [
+    {
+      "name": "REX-SHT-DWN",
+      "description": "Reactor Shut Down",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338258",
+      "parent_id": "",
+      "parent_name": null,
+      "is_root": true,
+      "depth": 0,
+      "pddl_predicate": "Reactor-Shut-Down",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "TEC-FAILS",
+      "description": "Technical Failure",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338269",
+      "parent_id": "2338258",
+      "parent_name": "REX-SHT-DWN",
+      "is_root": false,
+      "depth": 1,
+      "pddl_predicate": "Technical-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "MECH-FAILS",
+      "description": "Mechanical Failure",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338267",
+      "parent_id": "2338269",
+      "parent_name": "TEC-FAILS",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Mechanical-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "INST-FAILS",
+      "description": "Instrumental Failure",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338266",
+      "parent_id": "2338269",
+      "parent_name": "TEC-FAILS",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Instrumental-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "REX-PRESS-DCR",
+      "description": "Reactor Pressor Decrease",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338268",
+      "parent_id": "2338258",
+      "parent_name": "REX-SHT-DWN",
+      "is_root": false,
+      "depth": 1,
+      "pddl_predicate": "Reactor-Pressor-Decrease",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "VNT-PTH-OPEN",
+      "description": "Vent or Relief Path Open",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338265",
+      "parent_id": "2338268",
+      "parent_name": "REX-PRESS-DCR",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Vent-or-Relief-Path-Open",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "VNT-VLV-OPEN",
+      "description": "Vent Valve Open",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338262",
+      "parent_id": "2338265",
+      "parent_name": "VNT-PTH-OPEN",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "Vent-Valve-Open",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "RLF-ISO-OPEN",
+      "description": "Relief Isolation Open",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338261",
+      "parent_id": "2338265",
+      "parent_name": "VNT-PTH-OPEN",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "Relief-Isolation-Open",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "NO-FEED-REX",
+      "description": "No Feed to Reactor",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338264",
+      "parent_id": "2338268",
+      "parent_name": "REX-PRESS-DCR",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "No-Feed-to-Reactor",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "A-FEED-0",
+      "description": "A FEED is 0",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338260",
+      "parent_id": "2338264",
+      "parent_name": "NO-FEED-REX",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "a-feed-is-0",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "B-FEED-0",
+      "description": "B Feed is 0",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338259",
+      "parent_id": "2338264",
+      "parent_name": "NO-FEED-REX",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "b-feed-is-0",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "PRESS-SNSR-FAILS",
+      "description": "Pressor Sensor Failure",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338263",
+      "parent_id": "2338268",
+      "parent_name": "REX-PRESS-DCR",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Pressure-Sensor-Failure",
+      "cyber_preconditions": [
+        "attacker-exploit-buffer-overflow-for-modbus-injection"
+      ]
+    },
+    {
+      "name": "REX-RUP",
+      "description": "Reactor Ruptures",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338238",
+      "parent_id": "",
+      "parent_name": null,
+      "is_root": true,
+      "depth": 0,
+      "pddl_predicate": "Reactor-Ruptures",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "REX-P-EXCEED",
+      "description": "Reactor Pressure Exceeds Threshold",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338257",
+      "parent_id": "2338238",
+      "parent_name": "REX-RUP",
+      "is_root": false,
+      "depth": 1,
+      "pddl_predicate": "Reactor-Pressure-Exceeds-Threshold",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "OUT-BLCK",
+      "description": "Outlet blocked or restricted",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338255",
+      "parent_id": "2338257",
+      "parent_name": "REX-P-EXCEED",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Outlet-blocked-or-restricted",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "PRD-VLV-FAIL",
+      "description": "Product Valve Failure",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338251",
+      "parent_id": "2338255",
+      "parent_name": "OUT-BLCK",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "Product-Valve-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "PRG-VLV-FAIL",
+      "description": "Purge Valve Failure",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338250",
+      "parent_id": "2338255",
+      "parent_name": "OUT-BLCK",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "Purge-Valve-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "EX-FEED-REX",
+      "description": "Excess Feed into Reactor",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338254",
+      "parent_id": "2338257",
+      "parent_name": "REX-P-EXCEED",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Excess-Feed-into-Reactor",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "A-FEED-HIGH",
+      "description": "A Feed High",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338249",
+      "parent_id": "2338254",
+      "parent_name": "EX-FEED-REX",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "A-Feed-High",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "B-FEED-HIGH",
+      "description": "B FEED HIGH",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338248",
+      "parent_id": "2338254",
+      "parent_name": "EX-FEED-REX",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "B-Feed-High",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "VNT-PATH-RES",
+      "description": "Vent or Relief Path Restricted",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338253",
+      "parent_id": "2338257",
+      "parent_name": "REX-P-EXCEED",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Vent-or-Relief-Path-Restricted",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "VNT-VLV-CL",
+      "description": "Vent Valve Closed",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338247",
+      "parent_id": "2338253",
+      "parent_name": "VNT-PATH-RES",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "Vent-Valve-Closed",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "RLF-ISOLN-CL",
+      "description": "Relief Isolation Closed",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338246",
+      "parent_id": "2338253",
+      "parent_name": "VNT-PATH-RES",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "Relief-Isolation-Closed",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "REX-RATE-HIGH",
+      "description": "Reaction Rate High",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338252",
+      "parent_id": "2338257",
+      "parent_name": "REX-P-EXCEED",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Reaction-Rate-High",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "CHEM_REC-FAIL",
+      "description": "Chemical Reaction Failure",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338245",
+      "parent_id": "2338252",
+      "parent_name": "REX-RATE-HIGH",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "Chemical-Reaction-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "LOW-HEAT-REM",
+      "description": "Low Heat Removal",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338244",
+      "parent_id": "2338252",
+      "parent_name": "REX-RATE-HIGH",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "Low-Heat-Removal",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "TECH-P-FAIL",
+      "description": "Technical Protection Failure",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338256",
+      "parent_id": "2338238",
+      "parent_name": "REX-RUP",
+      "is_root": false,
+      "depth": 1,
+      "pddl_predicate": "Technical-Protection-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "RLF-PRESS-FAIL",
+      "description": "Relief Pressor Sensor Failure",
+      "type": "OR",
+      "raw_type": "OR Gate",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338243",
+      "parent_id": "2338256",
+      "parent_name": "TECH-P-FAIL",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Relief-Pressor-Sensor-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "PRESS-SFTY-VLV-FL",
+      "description": "Pressor Safety Valve Fails",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338242",
+      "parent_id": "2338243",
+      "parent_name": "RLF-PRESS-FAIL",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "Pressor-Safety-Valve-Fails",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "PRESS-SET-WRNG",
+      "description": "Pressor Set Point Wrong",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338241",
+      "parent_id": "2338243",
+      "parent_name": "RLF-PRESS-FAIL",
+      "is_root": false,
+      "depth": 3,
+      "pddl_predicate": "Pressure-Set-Point-Wrong",
+      "cyber_preconditions": [
+        "Pressure-Set-Point-Wrong"
+      ]
+    },
+    {
+      "name": "INST-AIR-LOSS",
+      "description": "Instrument AIR Loss",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338240",
+      "parent_id": "2338256",
+      "parent_name": "TECH-P-FAIL",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Instrument-AIR-Loss",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "CNTRL-SYS-OUT",
+      "description": "Control System Outage",
+      "type": "BASIC",
+      "raw_type": "Basic Event",
+      "logical_condition": "Normal",
+      "fault_tree_id": "2338239",
+      "parent_id": "2338256",
+      "parent_name": "TECH-P-FAIL",
+      "is_root": false,
+      "depth": 2,
+      "pddl_predicate": "Control-System-Outage",
+      "cyber_preconditions": []
+    }
+  ],
+  "fault_edges": [
+    {
+      "gate_name": "REX-SHT-DWN",
+      "gate_pddl": "Reactor-Shut-Down",
+      "gate_type": "OR",
+      "inputs": [
+        "Technical-Failure",
+        "Reactor-Pressor-Decrease"
+      ],
+      "input_names": [
+        "TEC-FAILS",
+        "REX-PRESS-DCR"
+      ],
+      "postcondition": "Reactor-Shut-Down",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Technical-Failure",
+          "Reactor-Pressor-Decrease"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-rex-sht-dwn"
+    },
+    {
+      "gate_name": "TEC-FAILS",
+      "gate_pddl": "Technical-Failure",
+      "gate_type": "OR",
+      "inputs": [
+        "Mechanical-Failure",
+        "Instrumental-Failure"
+      ],
+      "input_names": [
+        "MECH-FAILS",
+        "INST-FAILS"
+      ],
+      "postcondition": "Technical-Failure",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Mechanical-Failure",
+          "Instrumental-Failure"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-tec-fails"
+    },
+    {
+      "gate_name": "REX-PRESS-DCR",
+      "gate_pddl": "Reactor-Pressor-Decrease",
+      "gate_type": "OR",
+      "inputs": [
+        "Vent-or-Relief-Path-Open",
+        "No-Feed-to-Reactor",
+        "Pressure-Sensor-Failure"
+      ],
+      "input_names": [
+        "VNT-PTH-OPEN",
+        "NO-FEED-REX",
+        "PRESS-SNSR-FAILS"
+      ],
+      "postcondition": "Reactor-Pressor-Decrease",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Vent-or-Relief-Path-Open",
+          "No-Feed-to-Reactor",
+          "Pressure-Sensor-Failure"
+        ],
+        "cyber_conditions": [
+          "attacker-exploit-buffer-overflow-for-modbus-injection"
+        ]
+      },
+      "action_name": "fault-rex-press-dcr"
+    },
+    {
+      "gate_name": "VNT-PTH-OPEN",
+      "gate_pddl": "Vent-or-Relief-Path-Open",
+      "gate_type": "OR",
+      "inputs": [
+        "Vent-Valve-Open",
+        "Relief-Isolation-Open"
+      ],
+      "input_names": [
+        "VNT-VLV-OPEN",
+        "RLF-ISO-OPEN"
+      ],
+      "postcondition": "Vent-or-Relief-Path-Open",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Vent-Valve-Open",
+          "Relief-Isolation-Open"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-vnt-pth-open"
+    },
+    {
+      "gate_name": "NO-FEED-REX",
+      "gate_pddl": "No-Feed-to-Reactor",
+      "gate_type": "OR",
+      "inputs": [
+        "a-feed-is-0",
+        "b-feed-is-0"
+      ],
+      "input_names": [
+        "A-FEED-0",
+        "B-FEED-0"
+      ],
+      "postcondition": "No-Feed-to-Reactor",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "a-feed-is-0",
+          "b-feed-is-0"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-no-feed-rex"
+    },
+    {
+      "gate_name": "REX-RUP",
+      "gate_pddl": "Reactor-Ruptures",
+      "gate_type": "OR",
+      "inputs": [
+        "Reactor-Pressure-Exceeds-Threshold",
+        "Technical-Protection-Failure"
+      ],
+      "input_names": [
+        "REX-P-EXCEED",
+        "TECH-P-FAIL"
+      ],
+      "postcondition": "Reactor-Ruptures",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Reactor-Pressure-Exceeds-Threshold",
+          "Technical-Protection-Failure"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-rex-rup"
+    },
+    {
+      "gate_name": "REX-P-EXCEED",
+      "gate_pddl": "Reactor-Pressure-Exceeds-Threshold",
+      "gate_type": "OR",
+      "inputs": [
+        "Outlet-blocked-or-restricted",
+        "Excess-Feed-into-Reactor",
+        "Vent-or-Relief-Path-Restricted",
+        "Reaction-Rate-High"
+      ],
+      "input_names": [
+        "OUT-BLCK",
+        "EX-FEED-REX",
+        "VNT-PATH-RES",
+        "REX-RATE-HIGH"
+      ],
+      "postcondition": "Reactor-Pressure-Exceeds-Threshold",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Outlet-blocked-or-restricted",
+          "Excess-Feed-into-Reactor",
+          "Vent-or-Relief-Path-Restricted",
+          "Reaction-Rate-High"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-rex-p-exceed"
+    },
+    {
+      "gate_name": "OUT-BLCK",
+      "gate_pddl": "Outlet-blocked-or-restricted",
+      "gate_type": "OR",
+      "inputs": [
+        "Product-Valve-Failure",
+        "Purge-Valve-Failure"
+      ],
+      "input_names": [
+        "PRD-VLV-FAIL",
+        "PRG-VLV-FAIL"
+      ],
+      "postcondition": "Outlet-blocked-or-restricted",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Product-Valve-Failure",
+          "Purge-Valve-Failure"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-out-blck"
+    },
+    {
+      "gate_name": "EX-FEED-REX",
+      "gate_pddl": "Excess-Feed-into-Reactor",
+      "gate_type": "OR",
+      "inputs": [
+        "A-Feed-High",
+        "B-Feed-High"
+      ],
+      "input_names": [
+        "A-FEED-HIGH",
+        "B-FEED-HIGH"
+      ],
+      "postcondition": "Excess-Feed-into-Reactor",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "A-Feed-High",
+          "B-Feed-High"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-ex-feed-rex"
+    },
+    {
+      "gate_name": "VNT-PATH-RES",
+      "gate_pddl": "Vent-or-Relief-Path-Restricted",
+      "gate_type": "OR",
+      "inputs": [
+        "Vent-Valve-Closed",
+        "Relief-Isolation-Closed"
+      ],
+      "input_names": [
+        "VNT-VLV-CL",
+        "RLF-ISOLN-CL"
+      ],
+      "postcondition": "Vent-or-Relief-Path-Restricted",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Vent-Valve-Closed",
+          "Relief-Isolation-Closed"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-vnt-path-res"
+    },
+    {
+      "gate_name": "REX-RATE-HIGH",
+      "gate_pddl": "Reaction-Rate-High",
+      "gate_type": "OR",
+      "inputs": [
+        "Chemical-Reaction-Failure",
+        "Low-Heat-Removal"
+      ],
+      "input_names": [
+        "CHEM_REC-FAIL",
+        "LOW-HEAT-REM"
+      ],
+      "postcondition": "Reaction-Rate-High",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Chemical-Reaction-Failure",
+          "Low-Heat-Removal"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-rex-rate-high"
+    },
+    {
+      "gate_name": "TECH-P-FAIL",
+      "gate_pddl": "Technical-Protection-Failure",
+      "gate_type": "OR",
+      "inputs": [
+        "Relief-Pressor-Sensor-Failure",
+        "Instrument-AIR-Loss",
+        "Control-System-Outage"
+      ],
+      "input_names": [
+        "RLF-PRESS-FAIL",
+        "INST-AIR-LOSS",
+        "CNTRL-SYS-OUT"
+      ],
+      "postcondition": "Technical-Protection-Failure",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Relief-Pressor-Sensor-Failure",
+          "Instrument-AIR-Loss",
+          "Control-System-Outage"
+        ],
+        "cyber_conditions": []
+      },
+      "action_name": "fault-tech-p-fail"
+    },
+    {
+      "gate_name": "RLF-PRESS-FAIL",
+      "gate_pddl": "Relief-Pressor-Sensor-Failure",
+      "gate_type": "OR",
+      "inputs": [
+        "Pressor-Safety-Valve-Fails",
+        "Pressure-Set-Point-Wrong"
+      ],
+      "input_names": [
+        "PRESS-SFTY-VLV-FL",
+        "PRESS-SET-WRNG"
+      ],
+      "postcondition": "Relief-Pressor-Sensor-Failure",
+      "preconditions": {
+        "logic": "OR",
+        "conditions": [
+          "Pressor-Safety-Valve-Fails",
+          "Pressure-Set-Point-Wrong"
+        ],
+        "cyber_conditions": [
+          "Pressure-Set-Point-Wrong"
+        ]
+      },
+      "action_name": "fault-rlf-press-fail"
+    }
+  ],
+  "basic_events": [
+    {
+      "name": "MECH-FAILS",
+      "description": "Mechanical Failure",
+      "pddl_predicate": "Mechanical-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "INST-FAILS",
+      "description": "Instrumental Failure",
+      "pddl_predicate": "Instrumental-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "VNT-VLV-OPEN",
+      "description": "Vent Valve Open",
+      "pddl_predicate": "Vent-Valve-Open",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "RLF-ISO-OPEN",
+      "description": "Relief Isolation Open",
+      "pddl_predicate": "Relief-Isolation-Open",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "A-FEED-0",
+      "description": "A FEED is 0",
+      "pddl_predicate": "a-feed-is-0",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "B-FEED-0",
+      "description": "B Feed is 0",
+      "pddl_predicate": "b-feed-is-0",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "PRESS-SNSR-FAILS",
+      "description": "Pressor Sensor Failure",
+      "pddl_predicate": "Pressure-Sensor-Failure",
+      "cyber_preconditions": [
+        "attacker-exploit-buffer-overflow-for-modbus-injection"
+      ]
+    },
+    {
+      "name": "PRD-VLV-FAIL",
+      "description": "Product Valve Failure",
+      "pddl_predicate": "Product-Valve-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "PRG-VLV-FAIL",
+      "description": "Purge Valve Failure",
+      "pddl_predicate": "Purge-Valve-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "A-FEED-HIGH",
+      "description": "A Feed High",
+      "pddl_predicate": "A-Feed-High",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "B-FEED-HIGH",
+      "description": "B FEED HIGH",
+      "pddl_predicate": "B-Feed-High",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "VNT-VLV-CL",
+      "description": "Vent Valve Closed",
+      "pddl_predicate": "Vent-Valve-Closed",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "RLF-ISOLN-CL",
+      "description": "Relief Isolation Closed",
+      "pddl_predicate": "Relief-Isolation-Closed",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "CHEM_REC-FAIL",
+      "description": "Chemical Reaction Failure",
+      "pddl_predicate": "Chemical-Reaction-Failure",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "LOW-HEAT-REM",
+      "description": "Low Heat Removal",
+      "pddl_predicate": "Low-Heat-Removal",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "PRESS-SFTY-VLV-FL",
+      "description": "Pressor Safety Valve Fails",
+      "pddl_predicate": "Pressor-Safety-Valve-Fails",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "PRESS-SET-WRNG",
+      "description": "Pressor Set Point Wrong",
+      "pddl_predicate": "Pressure-Set-Point-Wrong",
+      "cyber_preconditions": [
+        "Pressure-Set-Point-Wrong"
+      ]
+    },
+    {
+      "name": "INST-AIR-LOSS",
+      "description": "Instrument AIR Loss",
+      "pddl_predicate": "Instrument-AIR-Loss",
+      "cyber_preconditions": []
+    },
+    {
+      "name": "CNTRL-SYS-OUT",
+      "description": "Control System Outage",
+      "pddl_predicate": "Control-System-Outage",
+      "cyber_preconditions": []
+    }
+  ],
+  "pddl_predicate_map": {
+    "REX-SHT-DWN": "Reactor-Shut-Down",
+    "TEC-FAILS": "Technical-Failure",
+    "MECH-FAILS": "Mechanical-Failure",
+    "INST-FAILS": "Instrumental-Failure",
+    "REX-PRESS-DCR": "Reactor-Pressor-Decrease",
+    "VNT-PTH-OPEN": "Vent-or-Relief-Path-Open",
+    "VNT-VLV-OPEN": "Vent-Valve-Open",
+    "RLF-ISO-OPEN": "Relief-Isolation-Open",
+    "NO-FEED-REX": "No-Feed-to-Reactor",
+    "A-FEED-0": "a-feed-is-0",
+    "B-FEED-0": "b-feed-is-0",
+    "PRESS-SNSR-FAILS": "Pressure-Sensor-Failure",
+    "REX-RUP": "Reactor-Ruptures",
+    "REX-P-EXCEED": "Reactor-Pressure-Exceeds-Threshold",
+    "OUT-BLCK": "Outlet-blocked-or-restricted",
+    "PRD-VLV-FAIL": "Product-Valve-Failure",
+    "PRG-VLV-FAIL": "Purge-Valve-Failure",
+    "EX-FEED-REX": "Excess-Feed-into-Reactor",
+    "A-FEED-HIGH": "A-Feed-High",
+    "B-FEED-HIGH": "B-Feed-High",
+    "VNT-PATH-RES": "Vent-or-Relief-Path-Restricted",
+    "VNT-VLV-CL": "Vent-Valve-Closed",
+    "RLF-ISOLN-CL": "Relief-Isolation-Closed",
+    "REX-RATE-HIGH": "Reaction-Rate-High",
+    "CHEM_REC-FAIL": "Chemical-Reaction-Failure",
+    "LOW-HEAT-REM": "Low-Heat-Removal",
+    "TECH-P-FAIL": "Technical-Protection-Failure",
+    "RLF-PRESS-FAIL": "Relief-Pressor-Sensor-Failure",
+    "PRESS-SFTY-VLV-FL": "Pressor-Safety-Valve-Fails",
+    "PRESS-SET-WRNG": "Pressure-Set-Point-Wrong",
+    "INST-AIR-LOSS": "Instrument-AIR-Loss",
+    "CNTRL-SYS-OUT": "Control-System-Outage"
+  }
+}

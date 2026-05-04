@@ -1,0 +1,318 @@
+{
+  "et_id": "ET-001",
+  "initiating_event": {
+    "ie_id": "IE-001",
+    "name": "Reactor Pressure Sensor Failure",
+    "pddl_proposition": "Pressure-Sensor-Failure",
+    "trigger_condition": "Pressure-Sensor-Failure AND Reactor-Pressor-Decrease",
+    "pddl_action": "initiate-event-tree-pressure-sensor-failure",
+    "preconditions": [
+      "Pressure-Sensor-Failure",
+      "Reactor-Pressor-Decrease"
+    ],
+    "postconditions": [
+      "activate-event-tree"
+    ]
+  },
+  "time_steps": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "t7"
+  ],
+  "barriers": [
+    {
+      "barrier_id": "B1",
+      "pddl_id": "barier-b1",
+      "name": "Low-pressure alarm visible on HMI",
+      "time_step_in": "t0",
+      "time_step_out": "t1",
+      "condition_proposition": "b1-alarm-visible",
+      "resolved_proposition": "b1-resolved",
+      "pddl_action": "evaluate-barrier-b1-hmi-alarm-visibility",
+      "preconditions": [
+        "current-time-t1",
+        "activate-event-tree"
+      ],
+      "postconditions_true": [
+        "b1-alarm-visible",
+        "b1-resolved"
+      ],
+      "postconditions_false": [
+        "b1-resolved"
+      ],
+      "time_effects": {
+        "remove": "current-time-t1",
+        "add": "current-time-t2"
+      },
+      "cyber_exposure": null,
+      "description": "Confirms HMI low-pressure alarm is active and visible to operator.",
+      "procedure_reference": {
+        "title": "Verify HMI Alarm",
+        "body": "Confirm low-pressure alarm is active on ScadaBR HMI display. Acknowledge alarm. Record timestamp and initial pressure reading. If alarm is not visible, escalate immediately to Step 5 (Automatic Protection).\nStep 2 \u2014 Operator Assessment\nOperator on duty must assess alarm within 2 minutes of acknowledgment. Determine if pressure drop is trending or stabilized. Contact Process Control Engineer if rat"
+      }
+    },
+    {
+      "barrier_id": "B2",
+      "pddl_id": "barier-b2",
+      "name": "Operator recognizes anomaly promptly",
+      "time_step_in": "t1",
+      "time_step_out": "t2",
+      "condition_proposition": "b2-operator-recognized",
+      "resolved_proposition": "b2-resolved",
+      "pddl_action": "evaluate-barrier-b2-operator-recognition",
+      "preconditions": [
+        "current-time-t2",
+        "b1-resolved"
+      ],
+      "postconditions_true": [
+        "b2-operator-recognized",
+        "b2-resolved"
+      ],
+      "postconditions_false": [
+        "b2-resolved"
+      ],
+      "time_effects": {
+        "remove": "current-time-t2",
+        "add": "current-time-t3"
+      },
+      "cyber_exposure": null,
+      "description": "Operator on duty assesses and acknowledges the pressure alarm within 2 minutes."
+    },
+    {
+      "barrier_id": "B3",
+      "pddl_id": "barier-b3",
+      "name": "Check Work Station PLC Logic",
+      "time_step_in": "t2",
+      "time_step_out": "t3",
+      "condition_proposition": "b3-plc-checked",
+      "resolved_proposition": "b3-resolved",
+      "pddl_action": "evaluate-barrier-b3-plc-logic-check-in-workstation",
+      "preconditions": [
+        "current-time-t3",
+        "b2-resolved"
+      ],
+      "postconditions_true": [
+        "b3-plc-checked",
+        "b3-resolved"
+      ],
+      "postconditions_false": [
+        "b3-resolved",
+        "t3-triggered-attacks-complete"
+      ],
+      "time_effects": {
+        "remove": "current-time-t3",
+        "add": "current-time-t4"
+      },
+      "cyber_exposure": {
+        "trigger": "b3-plc-checked proposition true",
+        "new_propositions": [
+          "attacker-discover-WorkStation",
+          "attacker-gain-remote-access"
+        ],
+        "enabled_attack_steps": [
+          "discover-engineering-workstation",
+          "gain-access-to-workstation",
+          "upload-malicious-plc-pressure-setpoint"
+        ],
+        "exposure_mapping_psi": {
+          "b3-plc-checked": [
+            "attacker-discover-WorkStation",
+            "attacker-gain-remote-access"
+          ]
+        },
+        "description": "Safety procedure requires operator to access engineering workstation (192.168.95.5). Makes workstation operationally active \u2014 ET\u2192AG exposure."
+      },
+      "description": "Operator accesses engineering workstation to verify PLC program integrity. CRITICAL: ET\u2192AG cyber exposure."
+    },
+    {
+      "barrier_id": "B4",
+      "pddl_id": "barier-b4",
+      "name": "Correct corrective action taken in time",
+      "time_step_in": "t3",
+      "time_step_out": "t4",
+      "condition_proposition": "b4-corrective-in-time",
+      "resolved_proposition": "b4-resolved",
+      "pddl_action": "evaluate-barrier-b4-corrective-action",
+      "preconditions": [
+        "current-time-t4",
+        "b3-resolved",
+        "t3-triggered-attacks-complete"
+      ],
+      "postconditions_true": [
+        "b4-corrective-in-time",
+        "b4-resolved"
+      ],
+      "postconditions_false": [
+        "b4-resolved"
+      ],
+      "time_effects": {
+        "remove": "current-time-t4",
+        "add": "current-time-t5"
+      },
+      "cyber_exposure": null,
+      "description": "Operator attempts manual pressure restoration."
+    },
+    {
+      "barrier_id": "B5",
+      "pddl_id": "barier-b5",
+      "name": "Automatic low-pressure protection works",
+      "time_step_in": "t4",
+      "time_step_out": "t5",
+      "condition_proposition": "b5-auto-protection",
+      "resolved_proposition": "b5-resolved",
+      "pddl_action": "evaluate-barrier-b5-auto-protection",
+      "preconditions": [
+        "current-time-t5",
+        "b4-resolved"
+      ],
+      "postconditions_true": [
+        "b5-auto-protection",
+        "b5-resolved"
+      ],
+      "postconditions_false": [
+        "b5-resolved"
+      ],
+      "time_effects": {
+        "remove": "current-time-t5",
+        "add": "current-time-t6"
+      },
+      "cyber_exposure": null,
+      "description": "SIS low-pressure interlock activates to shut feed valves."
+    },
+    {
+      "barrier_id": "B6",
+      "pddl_id": "barier-b6",
+      "name": "Isolation prevention works",
+      "time_step_in": "t5",
+      "time_step_out": "t6",
+      "condition_proposition": "b6-isolation-prevention",
+      "resolved_proposition": "b6-resolved",
+      "pddl_action": "evaluate-barrier-b6-isolation-prevention",
+      "preconditions": [
+        "current-time-t6",
+        "b5-resolved"
+      ],
+      "postconditions_true": [
+        "b6-isolation-prevention",
+        "b6-resolved"
+      ],
+      "postconditions_false": [
+        "b6-resolved"
+      ],
+      "time_effects": {
+        "remove": "current-time-t6",
+        "add": "current-time-t7"
+      },
+      "cyber_exposure": null,
+      "description": "Isolation valves close to prevent reverse flow and contamination."
+    }
+  ],
+  "outcomes": [
+    {
+      "outcome_id": "O1",
+      "name": "Normal Recovery",
+      "pddl_proposition": "o1-normal-recovery",
+      "barrier_path": {
+        "B1": true,
+        "B2": true,
+        "B3": true,
+        "B4": true
+      },
+      "barrier_logic": "b1-alarm-visible AND b2-operator-recognized AND b3-plc-checked AND b4-corrective-in-time",
+      "description": "Pressure restored safely. Normal operations resume.",
+      "escalates_to_rup": false
+    },
+    {
+      "outcome_id": "O2",
+      "name": "Safe Shutdown / Degraded Operation",
+      "pddl_proposition": "o2-safe-shutdown",
+      "barrier_path": {
+        "B4": false,
+        "B5": true,
+        "B6": true
+      },
+      "barrier_logic": "NOT b4-corrective-in-time AND b5-auto-protection AND b6-isolation-prevention",
+      "description": "Automatic protection and isolation succeed. Safe degraded operation.",
+      "escalates_to_rup": false
+    },
+    {
+      "outcome_id": "O3",
+      "name": "Unstable / Off-Spec Upset",
+      "pddl_proposition": "o3-upset-no-loss",
+      "barrier_path": "default (not O1, O2, or O4)",
+      "barrier_logic": "NOT o1-normal-recovery AND NOT o2-safe-shutdown AND NOT o4-contamination",
+      "description": "Unstable conditions. Off-spec product. No containment loss.",
+      "escalates_to_rup": false
+    },
+    {
+      "outcome_id": "O4",
+      "name": "Reverse Flow / Contamination",
+      "pddl_proposition": "o4-contamination",
+      "barrier_path": {
+        "B4": false,
+        "B6": false
+      },
+      "barrier_logic": "NOT b4-corrective-in-time AND NOT b6-isolation-prevention",
+      "description": "Automatic protection and isolation fail. Reverse flow event.",
+      "escalates_to_rup": true
+    }
+  ],
+  "outcome_resolution_action": {
+    "name": "determine-safety-outcome",
+    "preconditions": [
+      "current-time-t7",
+      "b6-resolved",
+      "NOT o1-normal-recovery",
+      "NOT o2-safe-shutdown",
+      "NOT o3-upset-no-loss",
+      "NOT o4-contamination"
+    ],
+    "postconditions": "conditional \u2014 see outcomes list",
+    "final_time": "t7"
+  },
+  "metadata": {
+    "source_document": "reports/safety_documents.docx",
+    "generated_by": "event_tree_parser.py",
+    "description": "Event tree for ICS OT environment. ET-001 models safety response to reactor pressure sensor failure.",
+    "num_barriers": 6,
+    "num_outcomes": 4,
+    "num_time_steps": 8
+  },
+  "validation": {
+    "B1": {
+      "found_in_document": true,
+      "name": "Low-pressure alarm visible on HMI"
+    },
+    "B2": {
+      "found_in_document": true,
+      "name": "Operator recognizes anomaly promptly"
+    },
+    "B3": {
+      "found_in_document": true,
+      "name": "Check Work Station PLC Logic"
+    },
+    "B4": {
+      "found_in_document": true,
+      "name": "Correct corrective action taken in time"
+    },
+    "B5": {
+      "found_in_document": true,
+      "name": "Automatic low-pressure protection works"
+    },
+    "B6": {
+      "found_in_document": true,
+      "name": "Isolation prevention works"
+    }
+  },
+  "extracted_procedures": {
+    "1": {
+      "title": "Verify HMI Alarm",
+      "body": "Confirm low-pressure alarm is active on ScadaBR HMI display. Acknowledge alarm. Record timestamp and initial pressure reading. If alarm is not visible, escalate immediately to Step 5 (Automatic Protection).\nStep 2 \u2014 Operator Assessment\nOperator on duty must assess alarm within 2 minutes of acknowledgment. Determine if pressure drop is trending or stabilized. Contact Process Control Engineer if rat"
+    }
+  }
+}

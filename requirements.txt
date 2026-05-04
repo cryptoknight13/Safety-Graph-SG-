@@ -1,0 +1,8 @@
+# Parser dependencies
+pandas
+openpyxl
+python-docx
+
+# Experiments / benchmark plotting
+numpy
+matplotlib
